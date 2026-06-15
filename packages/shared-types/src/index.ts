@@ -165,13 +165,24 @@ export interface Bet {
   createdAt: string;
 }
 
+export type TrackBranchId = 'main' | 'shortcut' | 'long';
+
+export interface TrackJunction {
+  id: string;
+  forkProgress: number;
+  mergeProgress: number;
+}
+
 export interface TelemetryFrame {
   t: number;
   x: number;
+  /** Effective race distance along the course (0 → trackLength). */
   y: number;
   vx: number;
   vy: number;
   a: number;
+  /** Active route during fork segments; omitted on legacy telemetry. */
+  branch?: TrackBranchId;
 }
 
 export interface TelemetryBlob {
@@ -180,6 +191,42 @@ export interface TelemetryBlob {
   tickHz: number;
   trackLength: number;
   marbles: Record<string, TelemetryFrame[]>;
+  /** Fork / merge windows for director + 3D branch splines. */
+  junctions?: TrackJunction[];
+  hasBranching?: boolean;
+}
+
+export interface MarbleOddsLine {
+  marbleId: string;
+  win?: number;
+  place?: number;
+  show?: number;
+}
+
+export type OddsPhase = 'pool' | 'indicative';
+
+export interface RaceOddsState {
+  raceId: string;
+  phase: OddsPhase;
+  /** Human-readable disclaimer for UI. */
+  disclaimer: string;
+  pools: {
+    win: number;
+    place: number;
+    show: number;
+  };
+  netPools: {
+    win: number;
+    place: number;
+    show: number;
+  };
+  lines: MarbleOddsLine[];
+  updatedAt: string;
+}
+
+export interface RacePoolUpdatePayload {
+  raceId: string;
+  odds: RaceOddsState;
 }
 
 export interface RaceScheduledPayload {
@@ -355,7 +402,9 @@ export type DirectorShotId =
   | 'FINISH_LOW'
   | 'PHOTO_FINISH'
   | 'PODIUM'
-  | 'STATS_CARD';
+  | 'STATS_CARD'
+  | 'SPLIT_CAM'
+  | 'JUNCTION_MERGE';
 
 export interface ShowCaption {
   text: string;
@@ -367,6 +416,9 @@ export interface ShowDirectorState {
   shotId: DirectorShotId;
   shotStartedAt: string;
   focusMarbleIds: string[];
+  /** Alternate branch leader(s) for split / merge shots. */
+  secondaryFocusMarbleIds?: string[];
+  layout?: 'single' | 'split' | 'merge';
   transition: 'cut' | 'ease';
 }
 

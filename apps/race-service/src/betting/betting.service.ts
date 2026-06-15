@@ -20,6 +20,7 @@ import { MockWalletService } from '../wallet/mock-wallet.service';
 import { SettlementService } from './settlement.service';
 import { CreatorService } from '../creator/creator.service';
 import { JackpotService } from '../jackpot/jackpot.service';
+import { OddsService } from './odds.service';
 
 @Injectable()
 export class BettingService {
@@ -35,6 +36,7 @@ export class BettingService {
     private readonly settlement: SettlementService,
     private readonly creators: CreatorService,
     private readonly jackpot: JackpotService,
+    private readonly odds: OddsService,
   ) {}
 
   toDto(entity: BetEntity): Bet {
@@ -118,6 +120,7 @@ export class BettingService {
       if (creatorRef) {
         await this.creators.recordReferral(creatorRef);
       }
+      await this.odds.refreshAndPublish(race);
       return this.toDto(saved);
     } catch (err) {
       await this.wallet.releaseHold(userId, body.amountRwf);

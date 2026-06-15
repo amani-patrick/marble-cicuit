@@ -84,3 +84,62 @@
   font-size: 0.85rem;
   color: var(--gold);
 }
+
+.oddsDisclaimer {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: -0.35rem 0 0.85rem;
+}
+
+.selectedOdds {
+  font-size: 0.82rem;
+  color: var(--text);
+  margin: -0.35rem 0 0.85rem;
+}
+
+.selectedOdds strong {
+  color: var(--gold);
+}
+
+.payoutHint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: -0.5rem 0 0.85rem;
+}
+
+.oddsBoard {
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.55rem;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.oddsBoardTitle {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.oddsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.oddsList li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+
+.oddsList li span:last-child {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  color: var(--gold);
+}

@@ -83,6 +83,8 @@ export function useShowSync(raceId: string) {
     segment: show?.segment ?? 'VENUE',
     shotId: show?.director.shotId ?? 'VENUE_ORBIT',
     focusMarbleIds: show?.director.focusMarbleIds ?? [],
+    secondaryFocusMarbleIds: show?.director.secondaryFocusMarbleIds ?? [],
+    directorLayout: show?.director.layout ?? 'single',
     transition: show?.director.transition ?? 'ease',
     visibleCaption,
     captionStyle,

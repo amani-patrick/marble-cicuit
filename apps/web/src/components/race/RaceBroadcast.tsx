@@ -15,6 +15,7 @@ import { ServerEvents, WS_NAMESPACE } from '@marble-circuit/shared-events';
 import { getMarbles, getTelemetry, getWalletBalance } from '@/lib/api';
 import { useRacePlayback } from '@/hooks/useRacePlayback';
 import { useShowSync } from '@/hooks/useShowSync';
+import { useRaceOdds } from '@/hooks/useRaceOdds';
 import { buildCircuitPath, projectMarbles } from '@/lib/race-canvas';
 import { formatSegmentLabel } from '@/lib/director-shots';
 import { getWorldMeta } from '@/lib/world-environments/world-catalog';
@@ -52,6 +53,8 @@ export function RaceBroadcast({ raceId, obsMode = false }: RaceBroadcastProps) {
     segment,
     shotId,
     focusMarbleIds,
+    secondaryFocusMarbleIds,
+    directorLayout,
     transition,
     visibleCaption,
     captionStyle,
@@ -66,6 +69,7 @@ export function RaceBroadcast({ raceId, obsMode = false }: RaceBroadcastProps) {
     brand,
     themeNight,
   } = useShowSync(raceId);
+  const { odds } = useRaceOdds(raceId, true);
   const [telemetry, setTelemetry] = useState<TelemetryBlob | null>(null);
   const [marbles, setMarbles] = useState<Marble[]>([]);
   const [balance, setBalance] = useState<number | null>(null);
@@ -132,6 +136,11 @@ export function RaceBroadcast({ raceId, obsMode = false }: RaceBroadcastProps) {
     return Object.fromEntries(projected.map((p) => [p.id, p.progress]));
   }, [telemetry, lineup, frameIndex]);
 
+  const marbleNames = useMemo(
+    () => Object.fromEntries(lineup.map((m) => [m.id, m.displayName])),
+    [lineup],
+  );
+
   const leaderboard = buildLeaderboard(lineup, progressById);
   const results: RaceResult[] = race?.results ?? [];
   const showWinner = finished || race?.status === RaceStatus.COMPLETE;
@@ -165,6 +174,9 @@ export function RaceBroadcast({ raceId, obsMode = false }: RaceBroadcastProps) {
         status={segment || race?.status || 'Loading'}
         poolRwf={race?.totalPoolRwf ?? 0}
         progress={leaderProgress}
+        oddsPhase={odds?.phase}
+        topOdds={odds?.lines}
+        marbleNames={marbleNames}
         compact={obsMode}
       />
       {!obsMode && themeNight && themeNight.id !== 'standard' && (
@@ -195,9 +207,16 @@ export function RaceBroadcast({ raceId, obsMode = false }: RaceBroadcastProps) {
             trackId={race?.trackId}
             shotId={shotId}
             focusMarbleIds={focusMarbleIds}
+            secondaryFocusMarbleIds={secondaryFocusMarbleIds}
             transition={transition}
             visualTheme={visualTheme}
           />
+          {(shotId === 'SPLIT_CAM' || shotId === 'JUNCTION_MERGE') && (
+            <div className={styles.junctionBadge}>
+              {shotId === 'SPLIT_CAM' ? 'SPLIT COVERAGE · ALT ROUTE' : 'JUNCTION MERGE'}
+              {directorLayout === 'split' ? ' · PiP' : ''}
+            </div>
+          )}
           <BroadcastCaption
             text={visibleCaption}
             style={captionStyle}

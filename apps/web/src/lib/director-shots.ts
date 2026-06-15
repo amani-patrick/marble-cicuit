@@ -23,11 +23,16 @@ export function computeCameraRig(
   poses: MarblePose3D[],
   focusMarbleIds: string[],
   timeSec: number,
+  secondaryFocusMarbleIds: string[] = [],
 ): CameraRig {
   const leader = poses[0];
   const focus =
     (focusMarbleIds[0] ? poseById(poses, focusMarbleIds[0]) : undefined) ??
     leader;
+  const secondary =
+    (secondaryFocusMarbleIds[0]
+      ? poseById(poses, secondaryFocusMarbleIds[0])
+      : undefined) ?? poses.find((p) => p.branch && p.branch !== 'main');
   const battle =
     focusMarbleIds.length >= 2
       ? [poseById(poses, focusMarbleIds[0]), poseById(poses, focusMarbleIds[1])].filter(
@@ -71,6 +76,22 @@ export function computeCameraRig(
 
     case 'HELICAM':
     case 'PACK_CAM':
+    case 'JUNCTION_MERGE':
+      if (focus && secondary) {
+        const mid = {
+          x: (focus.position.x + secondary.position.x) / 2,
+          y: (focus.position.y + secondary.position.y) / 2 + 4,
+          z: (focus.position.z + secondary.position.z) / 2,
+        };
+        return {
+          position: {
+            x: mid.x + Math.sin(t * 0.4) * 18,
+            y: mid.y + 24,
+            z: mid.z + 22,
+          },
+          target: mid,
+        };
+      }
       if (leader) {
         return {
           position: {
@@ -83,6 +104,19 @@ export function computeCameraRig(
             y: leader.position.y,
             z: leader.position.z - 6,
           },
+        };
+      }
+      break;
+
+    case 'SPLIT_CAM':
+      if (focus) {
+        return {
+          position: {
+            x: focus.position.x + Math.sin(t * 0.35) * 16,
+            y: focus.position.y + 20,
+            z: focus.position.z + 18,
+          },
+          target: focus.position,
         };
       }
       break;
@@ -157,6 +191,27 @@ export function computeCameraRig(
   return {
     position: { x: 0, y: 34, z: 42 },
     target: { x: 0, y: 0, z: 0 },
+  };
+}
+
+export function computeInsetCameraRig(
+  shotId: DirectorShotId,
+  poses: MarblePose3D[],
+  secondaryFocusMarbleIds: string[],
+): CameraRig | null {
+  if (shotId !== 'SPLIT_CAM') return null;
+  const alt =
+    (secondaryFocusMarbleIds[0]
+      ? poseById(poses, secondaryFocusMarbleIds[0])
+      : undefined) ?? poses.find((p) => p.branch === 'shortcut' || p.branch === 'long');
+  if (!alt) return null;
+  return {
+    position: {
+      x: alt.position.x - 3,
+      y: alt.position.y + 3.5,
+      z: alt.position.z + 6,
+    },
+    target: alt.position,
   };
 }
 

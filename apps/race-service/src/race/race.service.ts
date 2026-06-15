@@ -13,6 +13,7 @@ import { RaceEntity } from './race.entity';
 import { EventsPublisher } from './events.publisher';
 import { SimulationService } from '../simulation/simulation.service';
 import { BettingService } from '../betting/betting.service';
+import { OddsService } from '../betting/odds.service';
 import { ShowService } from '../show/show.service';
 import { LeagueService } from '../league/league.service';
 import { resolveThemeNight } from '../theme/nights';
@@ -46,6 +47,7 @@ export class RaceService {
     private readonly events: EventsPublisher,
     private readonly simulation: SimulationService,
     private readonly betting: BettingService,
+    private readonly odds: OddsService,
     private readonly show: ShowService,
     private readonly league: LeagueService,
     private readonly cameraVote: CameraVoteService,
@@ -225,6 +227,21 @@ export class RaceService {
       await this.events.publishShowSync(
         await this.show.buildShowStateFromSync(race, sync, now),
       );
+      if (
+        race.status === RaceStatus.BETTING_OPEN ||
+        race.status === RaceStatus.RACING
+      ) {
+        const telemetry =
+          race.status === RaceStatus.RACING
+            ? await this.show.getCachedTelemetry(race.id)
+            : null;
+        const odds = await this.odds.buildOddsForRace(
+          race,
+          telemetry,
+          sync.frameIndex,
+        );
+        await this.odds.publishPoolUpdate(race, odds);
+      }
     }
   }
 

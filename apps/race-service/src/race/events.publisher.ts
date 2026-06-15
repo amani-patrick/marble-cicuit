@@ -8,6 +8,7 @@ import {
 import type {
   ChatMessage,
   RaceCompletePayload,
+  RacePoolUpdatePayload,
   RaceRacingPayload,
   RaceScheduledPayload,
   RaceSimulatedPayload,
@@ -30,6 +31,10 @@ export class EventsPublisher implements OnModuleDestroy {
 
   publishRaceBettingClosed(payload: { raceId: string; serverSeedHash: string }) {
     return this.publish(ServerEvents.RACE_BETTING_CLOSED, payload);
+  }
+
+  publishRacePoolUpdate(payload: RacePoolUpdatePayload) {
+    return this.publish(ServerEvents.RACE_POOL_UPDATE, payload);
   }
 
   publishRaceSimulated(payload: RaceSimulatedPayload) {

@@ -17,6 +17,8 @@ import type {
   MoMoWithdrawResponse,
   PlaceBetRequest,
   Race,
+  RaceOddsState,
+  RacePoolUpdatePayload,
   RaceReplayPackage,
   RaceSyncState,
   ShowSyncState,
@@ -140,6 +142,10 @@ export function momoWithdraw(body: MoMoWithdrawRequest) {
     method: 'POST',
     body: JSON.stringify(body),
   });
+}
+
+export function getRaceOdds(id: string) {
+  return api<{ odds: RaceOddsState | null }>(`/races/${id}/odds`);
 }
 
 export function getTelemetry(id: string) {

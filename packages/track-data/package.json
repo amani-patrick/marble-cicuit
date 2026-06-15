@@ -7,6 +7,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.json"
   },
+  "dependencies": {
+    "@marble-circuit/shared-types": "*"
+  },
   "devDependencies": {
     "typescript": "^5.3.3"
   }

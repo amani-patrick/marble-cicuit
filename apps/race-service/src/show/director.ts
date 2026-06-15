@@ -3,8 +3,10 @@ import type {
   ShowDirectorState,
   ShowSegment,
   TelemetryBlob,
+  TrackBranchId,
 } from '@marble-circuit/shared-types';
 import type { Marble } from '@marble-circuit/shared-types';
+import { getTrackBranching } from '@marble-circuit/track-data';
 import { segmentProgress, type ResolvedSegment } from './segments';
 
 const MIN_SHOT_MS = 2_500;
@@ -22,6 +24,7 @@ export interface DirectorInput {
   lastShot: { shotId: DirectorShotId; changedAtMs: number } | null;
   lastLeaderId: string | null;
   preferredShot?: DirectorShotId | null;
+  trackId?: string;
 }
 
 function shot(
@@ -29,12 +32,14 @@ function shot(
   now: Date,
   focusMarbleIds: string[],
   transition: 'cut' | 'ease' = 'ease',
+  extras?: Pick<ShowDirectorState, 'secondaryFocusMarbleIds' | 'layout'>,
 ): ShowDirectorState {
   return {
     shotId,
     shotStartedAt: now.toISOString(),
     focusMarbleIds,
     transition,
+    ...extras,
   };
 }
 
@@ -42,7 +47,7 @@ function rankingsFromTelemetry(
   telemetry: TelemetryBlob,
   marbleIds: string[],
   frameIndex: number,
-): { id: string; progress: number }[] {
+): { id: string; progress: number; branch: TrackBranchId }[] {
   return marbleIds
     .map((id) => {
       const frames = telemetry.marbles[id];
@@ -52,10 +57,63 @@ function rankingsFromTelemetry(
       return {
         id,
         progress: Math.min(1, frame.y / telemetry.trackLength),
+        branch: frame.branch ?? 'main',
       };
     })
-    .filter((r): r is { id: string; progress: number } => Boolean(r))
+    .filter((r): r is { id: string; progress: number; branch: TrackBranchId } => Boolean(r))
     .sort((a, b) => b.progress - a.progress);
+}
+
+type JunctionPhase = 'split' | 'merge' | null;
+
+function junctionPhase(
+  telemetry: TelemetryBlob | null,
+  progress: number,
+  trackId?: string,
+): JunctionPhase {
+  const junction = telemetry?.junctions?.[0];
+  if (junction) {
+    if (progress >= junction.forkProgress + 0.01 && progress < junction.mergeProgress - 0.03) {
+      return 'split';
+    }
+    if (progress >= junction.mergeProgress - 0.05 && progress < junction.mergeProgress + 0.08) {
+      return 'merge';
+    }
+    return null;
+  }
+  if (!trackId) return null;
+  const branching = getTrackBranching(trackId);
+  const { forkProgress, mergeProgress } = branching.junction;
+  if (progress >= forkProgress + 0.01 && progress < mergeProgress - 0.03) return 'split';
+  if (progress >= mergeProgress - 0.05 && progress < mergeProgress + 0.08) return 'merge';
+  return null;
+}
+
+function branchLeaders(
+  ranks: { id: string; progress: number; branch: TrackBranchId }[],
+): {
+  mainLeader: string | null;
+  altLeader: string | null;
+  activeBranches: Set<TrackBranchId>;
+} {
+  const activeBranches = new Set<TrackBranchId>();
+  const byBranch = new Map<TrackBranchId, string>();
+  for (const row of ranks) {
+    activeBranches.add(row.branch);
+    if (!byBranch.has(row.branch)) {
+      byBranch.set(row.branch, row.id);
+    }
+  }
+  const mainLeader = byBranch.get('main') ?? ranks[0]?.id ?? null;
+  const shortcut = byBranch.get('shortcut');
+  const long = byBranch.get('long');
+  const altLeader =
+    shortcut && shortcut !== mainLeader
+      ? shortcut
+      : long && long !== mainLeader
+        ? long
+        : null;
+  return { mainLeader, altLeader, activeBranches };
 }
 
 export function buildDirector(input: DirectorInput): {
@@ -77,6 +135,7 @@ export function buildDirector(input: DirectorInput): {
     lastShot,
     lastLeaderId,
     preferredShot,
+    trackId,
   } = input;
 
   const nowMs = now.getTime();
@@ -152,6 +211,8 @@ export function buildDirector(input: DirectorInput): {
     const second = ranks[1];
     const leaderId = leader?.id ?? null;
     const leaderName = leaderId ? nameById.get(leaderId) : undefined;
+    const phase = junctionPhase(telemetry, progress, trackId);
+    const { mainLeader, altLeader, activeBranches } = branchLeaders(ranks);
 
     let battlePair: [string, string] | null = null;
     if (leader && second && leader.progress - second.progress < 0.02) {
@@ -177,6 +238,53 @@ export function buildDirector(input: DirectorInput): {
         battleNames: battlePair
           ? [nameById.get(battlePair[0]) ?? battlePair[0], nameById.get(battlePair[1]) ?? battlePair[1]]
           : undefined,
+      };
+    }
+
+    if (
+      phase === 'merge' &&
+      canCut &&
+      altLeader &&
+      mainLeader
+    ) {
+      return {
+        director: shot(
+          'JUNCTION_MERGE',
+          now,
+          mainLeader ? [mainLeader] : [],
+          'cut',
+          {
+            secondaryFocusMarbleIds: altLeader ? [altLeader] : [],
+            layout: 'merge',
+          },
+        ),
+        leaderId,
+        battlePair,
+        leaderName,
+      };
+    }
+
+    if (
+      phase === 'split' &&
+      canCut &&
+      activeBranches.size >= 2 &&
+      mainLeader &&
+      altLeader
+    ) {
+      return {
+        director: shot(
+          'SPLIT_CAM',
+          now,
+          mainLeader ? [mainLeader] : [],
+          'cut',
+          {
+            secondaryFocusMarbleIds: [altLeader],
+            layout: 'split',
+          },
+        ),
+        leaderId,
+        battlePair,
+        leaderName,
       };
     }
 

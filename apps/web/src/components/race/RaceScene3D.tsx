@@ -5,12 +5,17 @@ import type { DirectorShotId, Marble, TelemetryBlob } from '@marble-circuit/shar
 import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import type { Mesh, MeshPhysicalMaterial, Texture, WebGLRenderer } from 'three';
 import {
-  buildTrackSpline,
+  buildTrackBranchSplines,
   getLeaderPose,
   projectMarbles3D,
   type MarblePose3D,
 } from '@/lib/race-track-3d';
-import { computeCameraRig, smoothCameraRig, type CameraRig } from '@/lib/director-shots';
+import {
+  computeCameraRig,
+  computeInsetCameraRig,
+  smoothCameraRig,
+  type CameraRig,
+} from '@/lib/director-shots';
 import { buildWorldScene, type WorldSceneBundle } from '@/lib/world-environments/build-world-scene';
 import { resolveWorldTrackId } from '@/lib/world-environments/world-catalog';
 import styles from './RaceScene3D.module.css';
@@ -23,6 +28,7 @@ interface RaceScene3DProps {
   trackId?: string;
   shotId?: DirectorShotId;
   focusMarbleIds?: string[];
+  secondaryFocusMarbleIds?: string[];
   transition?: 'cut' | 'ease';
   visualTheme?: 'day' | 'neon';
 }
@@ -35,22 +41,25 @@ export function RaceScene3D({
   trackId = 'kigali_circuit',
   shotId = 'CHASE_LEADER',
   focusMarbleIds = [],
+  secondaryFocusMarbleIds = [],
   transition = 'ease',
 }: RaceScene3DProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const worldId = resolveWorldTrackId(trackId);
-  const spline = useMemo(() => buildTrackSpline(trackId), [trackId]);
+  const branchSplines = useMemo(() => buildTrackBranchSplines(trackId), [trackId]);
   const frameRef = useRef(frameIndex);
   const progressRef = useRef(raceProgress);
   const marblesRef = useRef(marbles);
   const telemetryRef = useRef(telemetry);
   const shotRef = useRef(shotId);
   const focusRef = useRef(focusMarbleIds);
+  const secondaryFocusRef = useRef(secondaryFocusMarbleIds);
   const transitionRef = useRef(transition);
   const cameraRigRef = useRef<CameraRig>({
     position: { x: 0, y: 34, z: 42 },
     target: { x: 0, y: 0, z: 0 },
   });
+  const insetRigRef = useRef<CameraRig | null>(null);
 
   frameRef.current = frameIndex;
   progressRef.current = raceProgress;
@@ -58,6 +67,7 @@ export function RaceScene3D({
   telemetryRef.current = telemetry;
   shotRef.current = shotId;
   focusRef.current = focusMarbleIds;
+  secondaryFocusRef.current = secondaryFocusMarbleIds;
   transitionRef.current = transition;
 
   useEffect(() => {
@@ -159,15 +169,33 @@ export function RaceScene3D({
 
         let poses: MarblePose3D[] = [];
         if (tel && lineup.length) {
-          poses = projectMarbles3D(tel, lineup, idx, spline);
+          poses = projectMarbles3D(tel, lineup, idx, branchSplines);
         }
         const leader = getLeaderPose(poses);
-        const nextRig = computeCameraRig(shotRef.current, poses, focusRef.current, timeSec);
+        const nextRig = computeCameraRig(
+          shotRef.current,
+          poses,
+          focusRef.current,
+          timeSec,
+          secondaryFocusRef.current,
+        );
         cameraRigRef.current = smoothCameraRig(
           cameraRigRef.current,
           nextRig,
           transitionRef.current,
         );
+        const nextInset = computeInsetCameraRig(
+          shotRef.current,
+          poses,
+          secondaryFocusRef.current,
+        );
+        insetRigRef.current = nextInset
+          ? smoothCameraRig(
+              insetRigRef.current ?? nextInset,
+              nextInset,
+              transitionRef.current,
+            )
+          : null;
 
         camPos.set(
           cameraRigRef.current.position.x,
@@ -221,6 +249,33 @@ export function RaceScene3D({
         }
 
         composer?.render();
+
+        if (renderer && insetRigRef.current && shotRef.current === 'SPLIT_CAM') {
+          const w = renderer.domElement.clientWidth;
+          const h = renderer.domElement.clientHeight;
+          const insetW = Math.round(w * 0.34);
+          const insetH = Math.round(h * 0.34);
+          const pad = 10;
+          camera.position.set(
+            insetRigRef.current.position.x,
+            insetRigRef.current.position.y,
+            insetRigRef.current.position.z,
+          );
+          camera.lookAt(
+            insetRigRef.current.target.x,
+            insetRigRef.current.target.y,
+            insetRigRef.current.target.z,
+          );
+          renderer.setScissorTest(true);
+          renderer.setViewport(w - insetW - pad, pad, insetW, insetH);
+          renderer.setScissor(w - insetW - pad, pad, insetW, insetH);
+          renderer.render(scene, camera);
+          renderer.setScissorTest(false);
+          renderer.setViewport(0, 0, w, h);
+          camera.position.copy(camPos);
+          camera.lookAt(camTarget);
+        }
+
         raf = requestAnimationFrame(renderLoop);
       };
 
@@ -253,7 +308,7 @@ export function RaceScene3D({
       disposed = true;
       cleanup?.();
     };
-  }, [telemetry, spline, worldId]);
+  }, [telemetry, branchSplines, worldId]);
 
   return (
     <div className={styles.wrap} ref={mountRef}>

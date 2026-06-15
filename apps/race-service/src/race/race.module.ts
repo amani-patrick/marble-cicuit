@@ -6,6 +6,8 @@ import { RaceController } from './race.controller';
 import { RaceScheduler } from './race.scheduler';
 import { EventsPublisher } from './events.publisher';
 import { BetEntity } from '../betting/bet.entity';
+import { OddsService } from '../betting/odds.service';
+import { OddsController } from '../betting/odds.controller';
 import { BettingService } from '../betting/betting.service';
 import { BettingController } from '../betting/betting.controller';
 import { SettlementService } from '../betting/settlement.service';
@@ -48,6 +50,7 @@ import { ChatService } from '../chat/chat.service';
   controllers: [
     RaceController,
     BettingController,
+    OddsController,
     WalletController,
     MarblesController,
     VerifyController,
@@ -62,6 +65,7 @@ import { ChatService } from '../chat/chat.service';
     RaceScheduler,
     EventsPublisher,
     BettingService,
+    OddsService,
     SettlementService,
     MockWalletService,
     TelemetryService,

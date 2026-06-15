@@ -194,6 +194,22 @@
   }
 }
 
+.junctionBadge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 4;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(8, 6, 20, 0.72);
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  backdrop-filter: blur(8px);
+}
+
 @media (max-width: 900px) {
   .stage {
     grid-template-columns: 1fr;

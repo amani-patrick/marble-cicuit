@@ -113,3 +113,11 @@ export function visualThemeForTrack(trackId: string): 'day' | 'neon' {
   if (trackId === 'glacier_run') return 'neon';
   return 'day';
 }
+
+export {
+  getTrackBranching,
+  forkY,
+  mergeY,
+  type TrackBranchingConfig,
+  type BranchLaneModifiers,
+} from './branches';

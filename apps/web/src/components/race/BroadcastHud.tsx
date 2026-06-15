@@ -1,3 +1,4 @@
+import type { MarbleOddsLine } from '@marble-circuit/shared-types';
 import styles from './BroadcastHud.module.css';
 
 interface BroadcastHudProps {
@@ -6,7 +7,15 @@ interface BroadcastHudProps {
   status: string;
   poolRwf: number;
   progress: number;
+  oddsPhase?: 'pool' | 'indicative';
+  topOdds?: MarbleOddsLine[];
+  marbleNames?: Record<string, string>;
   compact?: boolean;
+}
+
+function formatOdds(value: number | undefined): string {
+  if (!value) return '—';
+  return `${value.toFixed(2)}×`;
 }
 
 export function BroadcastHud({
@@ -15,8 +24,16 @@ export function BroadcastHud({
   status,
   poolRwf,
   progress,
+  oddsPhase,
+  topOdds = [],
+  marbleNames = {},
   compact,
 }: BroadcastHudProps) {
+  const sorted = [...topOdds]
+    .filter((line) => line.win)
+    .sort((a, b) => (a.win ?? 99) - (b.win ?? 99))
+    .slice(0, 3);
+
   return (
     <header className={`${styles.hud} ${compact ? styles.compact : ''}`}>
       <div className={styles.left}>
@@ -31,6 +48,18 @@ export function BroadcastHud({
           <span className={styles.progressFill} style={{ width: `${Math.round(progress * 100)}%` }} />
         </div>
         <span className={styles.progressLabel}>{Math.round(progress * 100)}% complete</span>
+        {sorted.length > 0 && (
+          <div className={styles.oddsStrip}>
+            <span className={styles.oddsLabel}>
+              {oddsPhase === 'indicative' ? 'Indicative WIN' : 'Pool WIN'}
+            </span>
+            {sorted.map((line) => (
+              <span key={line.marbleId} className={styles.oddsChip}>
+                {marbleNames[line.marbleId] ?? line.marbleId} {formatOdds(line.win)}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
       <div className={styles.right}>
         <div>

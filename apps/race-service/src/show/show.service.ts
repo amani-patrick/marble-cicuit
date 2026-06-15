@@ -96,6 +96,7 @@ export class ShowService {
       lastLeaderId:
         resolved.segment === 'PODIUM' ? podiumWinnerId ?? prevLeader : prevLeader,
       preferredShot: entity.preferredCameraShot as DirectorShotId | null,
+      trackId: entity.trackId,
     };
 
     const directorOut = buildDirector(directorInput);
@@ -232,5 +233,9 @@ export class ShowService {
     } catch {
       return null;
     }
+  }
+
+  getCachedTelemetry(raceId: string): TelemetryBlob | null {
+    return this.telemetryCache.get(raceId) ?? null;
   }
 }

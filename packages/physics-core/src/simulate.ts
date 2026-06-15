@@ -1,7 +1,13 @@
 import { createHash } from 'crypto';
 import RAPIER from '@dimforge/rapier2d-compat';
-import type { MarbleStats, RaceResult, TelemetryBlob } from '@marble-circuit/shared-types';
-import { getTrack } from '@marble-circuit/track-data';
+import type {
+  MarbleStats,
+  RaceResult,
+  TelemetryBlob,
+  TrackBranchId,
+  TrackJunction,
+} from '@marble-circuit/shared-types';
+import { getTrack, getTrackBranching, forkY, mergeY } from '@marble-circuit/track-data';
 
 export interface MarbleInput {
   id: string;
@@ -48,34 +54,97 @@ function impulseScale(stats: MarbleStats, rng: number): number {
   return base * jitter;
 }
 
+type MarblePhase = 'main' | 'branch' | 'post';
+
+interface MarbleRuntime {
+  id: string;
+  body: RAPIER.RigidBody;
+  phase: MarblePhase;
+  branch: TrackBranchId;
+  branchChosen: boolean;
+  branchStartY: number;
+  chaosRng: number;
+}
+
+function chooseBranch(stats: MarbleStats, rng: number): Exclude<TrackBranchId, 'main'> {
+  const aggression = stats.cornering * 0.35 + stats.topSpeed * 0.25 + rng * 0.4;
+  return aggression > 0.52 ? 'shortcut' : 'long';
+}
+
+function branchModifiers(
+  branch: Exclude<TrackBranchId, 'main'>,
+  branching: ReturnType<typeof getTrackBranching>,
+) {
+  return branch === 'shortcut' ? branching.shortcut : branching.long;
+}
+
+function effectiveRaceY(
+  bodyY: number,
+  runtime: MarbleRuntime,
+  fork: number,
+  merge: number,
+  branching: ReturnType<typeof getTrackBranching>,
+): number {
+  if (runtime.phase === 'main' && !runtime.branchChosen) {
+    return bodyY;
+  }
+  if (runtime.phase === 'branch') {
+    const mods = branchModifiers(
+      runtime.branch as Exclude<TrackBranchId, 'main'>,
+      branching,
+    );
+    const branchProg = Math.min(
+      1,
+      Math.max(0, (bodyY - runtime.branchStartY) / mods.segmentLength),
+    );
+    return fork + branchProg * (merge - fork);
+  }
+  return bodyY;
+}
+
+function branchEndY(
+  runtime: MarbleRuntime,
+  branching: ReturnType<typeof getTrackBranching>,
+): number {
+  const mods = branchModifiers(
+    runtime.branch as Exclude<TrackBranchId, 'main'>,
+    branching,
+  );
+  return runtime.branchStartY + mods.segmentLength;
+}
+
 export async function simulate(input: SimulateInput): Promise<SimulateOutput> {
   await ensureRapier();
   const track = getTrack(input.trackId);
+  const branching = getTrackBranching(input.trackId);
+  const fork = forkY(branching, track.lengthUnits);
+  const merge = mergeY(branching, track.lengthUnits);
+  const junctions: TrackJunction[] = [branching.junction];
+
   const tickHz = 15;
   const dt = 1 / tickHz;
-  const maxSteps = Math.ceil((track.lengthUnits / 80) * tickHz * 2);
+  const maxSteps = Math.ceil((track.lengthUnits / 60) * tickHz * 3);
 
   const world = new RAPIER.World({ x: track.gravity.x, y: track.gravity.y });
 
   const wallBody = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
   const halfWidth = track.laneWidth / 2;
   world.createCollider(
-    RAPIER.ColliderDesc.cuboid(4, track.lengthUnits)
-      .setTranslation(-halfWidth - 4, track.lengthUnits / 2)
+    RAPIER.ColliderDesc.cuboid(4, track.lengthUnits * 2)
+      .setTranslation(-halfWidth - 4, track.lengthUnits)
       .setRestitution(0.2)
       .setFriction(track.friction),
     wallBody,
   );
   world.createCollider(
-    RAPIER.ColliderDesc.cuboid(4, track.lengthUnits)
-      .setTranslation(halfWidth + 4, track.lengthUnits / 2)
+    RAPIER.ColliderDesc.cuboid(4, track.lengthUnits * 2)
+      .setTranslation(halfWidth + 4, track.lengthUnits)
       .setRestitution(0.2)
       .setFriction(track.friction),
     wallBody,
   );
 
-  const finishY = track.lengthUnits - 20;
-  const marbleBodies: { id: string; body: RAPIER.RigidBody }[] = [];
+  const marbleRuntimes: MarbleRuntime[] = [];
 
   input.marbles.forEach((marble, index) => {
     const rng = seededRandom(input.seed, index);
@@ -98,7 +167,15 @@ export async function simulate(input: SimulateInput): Promise<SimulateOutput> {
     );
     const impulse = impulseScale(marble.stats, rng);
     body.applyImpulse({ x: impulse * 0.15, y: impulse }, true);
-    marbleBodies.push({ id: marble.id, body });
+    marbleRuntimes.push({
+      id: marble.id,
+      body,
+      phase: 'main',
+      branch: 'main',
+      branchChosen: false,
+      branchStartY: fork,
+      chaosRng: seededRandom(input.seed, index + 500),
+    });
   });
 
   const telemetryFrames: Record<string, import('@marble-circuit/shared-types').TelemetryFrame[]> =
@@ -109,27 +186,77 @@ export async function simulate(input: SimulateInput): Promise<SimulateOutput> {
 
   const finishOrder: RaceResult[] = [];
   let elapsedMs = 0;
+  const finishY = track.lengthUnits - 20;
 
   for (let step = 0; step < maxSteps; step += 1) {
+    for (const runtime of marbleRuntimes) {
+      const marble = input.marbles.find((m) => m.id === runtime.id)!;
+      const pos = runtime.body.translation();
+      const vel = runtime.body.linvel();
+
+      if (
+        runtime.phase === 'main' &&
+        !runtime.branchChosen &&
+        pos.y >= fork
+      ) {
+        const pick = chooseBranch(marble.stats, seededRandom(input.seed, step + runtime.id.length));
+        runtime.branch = pick;
+        runtime.branchChosen = true;
+        runtime.phase = 'branch';
+        runtime.branchStartY = pos.y;
+      }
+
+      if (runtime.phase === 'branch') {
+        const mods = branchModifiers(
+          runtime.branch as Exclude<TrackBranchId, 'main'>,
+          branching,
+        );
+        const marble = input.marbles.find((m) => m.id === runtime.id)!;
+        if (step % 11 === 0) {
+          const impulse = impulseScale(marble.stats, runtime.chaosRng) * mods.impulseMult * 0.02;
+          runtime.body.applyImpulse({ x: impulse * 0.12, y: impulse }, true);
+        }
+        if (pos.y >= branchEndY(runtime, branching)) {
+          runtime.body.setTranslation({ x: pos.x * 0.6, y: merge }, true);
+          runtime.body.setLinvel({ x: vel.x * 0.5, y: Math.max(vel.y, 40) }, true);
+          runtime.phase = 'post';
+          runtime.branch = 'main';
+        } else if (mods.chaos > 0 && step % 7 === 0) {
+          const nudge = (runtime.chaosRng - 0.5) * mods.chaos * 12;
+          runtime.body.applyImpulse({ x: nudge, y: mods.impulseMult * 0.4 }, true);
+        }
+      }
+    }
+
     world.step();
     elapsedMs += Math.round(dt * 1000);
 
-    for (const { id, body } of marbleBodies) {
-      const pos = body.translation();
-      const vel = body.linvel();
-      const rot = body.rotation();
-      telemetryFrames[id].push({
+    for (const runtime of marbleRuntimes) {
+      const pos = runtime.body.translation();
+      const vel = runtime.body.linvel();
+      const rot = runtime.body.rotation();
+      const effY = effectiveRaceY(pos.y, runtime, fork, merge, branching);
+      const branchTag: TrackBranchId =
+        runtime.phase === 'branch'
+          ? (runtime.branch as TrackBranchId)
+          : 'main';
+
+      telemetryFrames[runtime.id].push({
         t: elapsedMs,
         x: pos.x,
-        y: pos.y,
+        y: effY,
         vx: vel.x,
         vy: vel.y,
         a: rot,
+        branch: branchTag,
       });
 
-      if (finishOrder.every((r) => r.marbleId !== id) && pos.y >= finishY) {
+      if (
+        finishOrder.every((r) => r.marbleId !== runtime.id) &&
+        effY >= finishY
+      ) {
         finishOrder.push({
-          marbleId: id,
+          marbleId: runtime.id,
           position: finishOrder.length + 1,
           finishTimeMs: elapsedMs,
         });
@@ -141,11 +268,11 @@ export async function simulate(input: SimulateInput): Promise<SimulateOutput> {
     }
   }
 
-  for (const { id } of marbleBodies) {
-    if (!finishOrder.some((r) => r.marbleId === id)) {
-      const last = telemetryFrames[id].at(-1);
+  for (const runtime of marbleRuntimes) {
+    if (!finishOrder.some((r) => r.marbleId === runtime.id)) {
+      const last = telemetryFrames[runtime.id].at(-1);
       finishOrder.push({
-        marbleId: id,
+        marbleId: runtime.id,
         position: finishOrder.length + 1,
         finishTimeMs: last?.t ?? elapsedMs,
       });
@@ -156,10 +283,12 @@ export async function simulate(input: SimulateInput): Promise<SimulateOutput> {
     results: finishOrder.sort((a, b) => a.position - b.position),
     telemetry: {
       raceId: input.raceId,
-      version: 1,
+      version: 2,
       tickHz,
       trackLength: track.lengthUnits,
       marbles: telemetryFrames,
+      junctions,
+      hasBranching: true,
     },
   };
 }

@@ -84,6 +84,14 @@ export class GatewayController {
     return data;
   }
 
+  @Get('races/:id/odds')
+  async getRaceOdds(@Param('id') id: string) {
+    const { data } = await firstValueFrom(
+      this.http.get(`${this.raceServiceUrl}/races/${id}/odds`),
+    );
+    return data;
+  }
+
   @Post('races/:id/bets')
   async placeBet(
     @Param('id') id: string,
