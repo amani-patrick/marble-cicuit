@@ -1,0 +1,55 @@
+.panel {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(18, 8, 42, 0.85);
+  border: 1px solid rgba(155, 89, 255, 0.2);
+}
+
+.title {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(155, 89, 255, 0.25);
+  background: rgba(5, 5, 16, 0.5);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.option.selected {
+  border-color: var(--gold);
+  background: rgba(245, 197, 66, 0.08);
+}
+
+.count {
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+.lead {
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}

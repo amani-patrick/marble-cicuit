@@ -1,0 +1,36 @@
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(57, 255, 136, 0.12), rgba(155, 89, 255, 0.12));
+  border: 1px solid rgba(57, 255, 136, 0.35);
+}
+
+.compact {
+  padding: 0.45rem 0.65rem;
+}
+
+.label {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #39ff88;
+}
+
+.amount {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.compact .amount {
+  font-size: 0.95rem;
+}
+
+.hint {
+  font-size: 0.68rem;
+  color: var(--muted);
+}

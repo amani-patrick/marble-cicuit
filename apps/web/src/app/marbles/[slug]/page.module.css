@@ -1,0 +1,72 @@
+.page {
+  min-height: 100vh;
+  padding: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.hero {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.marble {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: 0 0 24px currentColor;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero h1 {
+  margin: 0.2rem 0;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(8, 6, 20, 0.85);
+  border: 1px solid rgba(155, 89, 255, 0.25);
+}
+
+.card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 1rem;
+  color: #f5f3ff;
+  font-size: 0.88rem;
+}
+
+.card a {
+  color: var(--accent);
+}

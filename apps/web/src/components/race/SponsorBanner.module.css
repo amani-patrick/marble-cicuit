@@ -1,0 +1,34 @@
+.banner {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 4;
+  pointer-events: none;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(8, 6, 20, 0.82);
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  max-width: 240px;
+}
+
+.label {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.tag {
+  font-size: 0.68rem;
+  color: #f5f3ff;
+  line-height: 1.3;
+}

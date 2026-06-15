@@ -1,0 +1,51 @@
+.bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(155, 89, 255, 0.25);
+  background: rgba(5, 5, 16, 0.88);
+}
+
+.live {
+  display: grid;
+  place-items: center;
+  padding: 0 0.75rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #050510;
+  background: #39ff88;
+  font-weight: 700;
+}
+
+.track {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  min-width: 0;
+}
+
+.text {
+  display: inline-block;
+  padding: 0.55rem 0;
+  padding-left: 1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  animation: ticker 24s linear infinite;
+}
+
+.text + .text {
+  padding-left: 2rem;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}

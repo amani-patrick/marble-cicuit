@@ -1,0 +1,23 @@
+{
+  "name": "marble-circuit",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:packages": "npm run build -w @marble-circuit/shared-types && npm run build -w @marble-circuit/shared-events && npm run build -w @marble-circuit/track-data && npm run build -w @marble-circuit/physics-core && npm run build -w @marble-circuit/verify",
+    "build:apps": "npm run build -w @marble-circuit/race-service && npm run build -w @marble-circuit/ws-gateway && npm run build -w @marble-circuit/api-gateway && npm run build -w @marble-circuit/web",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "prettier": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

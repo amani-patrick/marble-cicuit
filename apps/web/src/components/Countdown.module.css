@@ -1,0 +1,131 @@
+.countdownCard {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 3rem;
+  border-radius: 1.25rem;
+  background: rgba(8, 6, 20, 0.6);
+  border: 1px solid rgba(155, 89, 255, 0.35);
+  box-shadow:
+    0 0 60px rgba(155, 89, 255, 0.15),
+    inset 0 0 40px rgba(155, 89, 255, 0.05);
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.countdownLabel {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.countdown {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3.5rem, 12vw, 5.5rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(245, 197, 66, 0.35);
+  transition: color 0.2s, transform 0.2s, text-shadow 0.2s;
+}
+
+.criticalHint {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff6b6b;
+  animation: blink 0.5s ease-in-out infinite alternate;
+}
+
+.critical {
+  border-color: rgba(245, 197, 66, 0.8);
+  box-shadow:
+    0 0 30px rgba(245, 197, 66, 0.35),
+    0 0 80px rgba(255, 80, 80, 0.2);
+  animation: shake 0.35s ease-in-out infinite;
+}
+
+.critical .countdownLabel {
+  color: var(--gold);
+}
+
+.critical .countdown {
+  color: #fff;
+  text-shadow:
+    0 0 20px rgba(245, 197, 66, 0.9),
+    0 0 40px rgba(255, 80, 80, 0.6);
+  animation: pulse 0.6s ease-in-out infinite;
+}
+
+.final .countdown {
+  transform: scale(1.15);
+  color: #ff5050;
+}
+
+.burst,
+.burst2 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.burst {
+  background: radial-gradient(circle at 50% 50%, rgba(245, 197, 66, 0.25), transparent 55%);
+  animation: burst 1s ease-out infinite;
+}
+
+.burst2 {
+  background: radial-gradient(circle at 30% 70%, rgba(155, 89, 255, 0.2), transparent 50%);
+  animation: burst 1.2s ease-out infinite reverse;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes blink {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}

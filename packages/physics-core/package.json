@@ -1,0 +1,19 @@
+{
+  "name": "@marble-circuit/physics-core",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/simulate.test.js"
+  },
+  "dependencies": {
+    "@marble-circuit/shared-types": "*",
+    "@marble-circuit/track-data": "*",
+    "@dimforge/rapier2d-compat": "^0.14.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

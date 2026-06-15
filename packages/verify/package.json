@@ -1,0 +1,21 @@
+{
+  "name": "@marble-circuit/verify",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "mc-verify": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@marble-circuit/physics-core": "*",
+    "@marble-circuit/shared-types": "*",
+    "@marble-circuit/track-data": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,78 @@
+.main {
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.heading {
+  font-family: var(--font-display), sans-serif;
+  margin: 1rem 0 0.25rem;
+  letter-spacing: 0.04em;
+}
+
+.raceId {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: ui-monospace, monospace;
+  margin-bottom: 1.5rem;
+}
+
+.loading {
+  color: var(--gold);
+}
+
+.pass,
+.fail {
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: rgba(10, 8, 24, 0.85);
+  border: 1px solid rgba(155, 89, 255, 0.2);
+}
+
+.pass {
+  border-color: rgba(57, 255, 136, 0.35);
+}
+
+.fail {
+  border-color: rgba(255, 71, 87, 0.35);
+}
+
+.verdict {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.pass .verdict {
+  color: #39ff88;
+}
+
+.fail .verdict {
+  color: #ff4757;
+}
+
+.order {
+  margin-top: 1rem;
+}
+
+.orderTitle {
+  font-size: 0.72rem;
+  font-family: var(--font-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.orderList {
+  padding-left: 1.25rem;
+  color: var(--text);
+}
