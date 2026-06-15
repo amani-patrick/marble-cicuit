@@ -359,7 +359,7 @@ export type DirectorShotId =
 
 export interface ShowCaption {
   text: string;
-  style: 'normal' | 'hype' | 'winner';
+  style: 'normal' | 'hype' | 'winner' | 'meme';
   until: string;
 }
 

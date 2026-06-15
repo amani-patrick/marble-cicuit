@@ -21,6 +21,7 @@ import { resolveBrand } from '../brand/brands';
 import { themeNightById } from '../theme/nights';
 import { buildCommentator } from './commentator';
 import { enhanceTier3 } from './commentator-tier3';
+import { enhanceGenZ } from './commentator-genz';
 import { buildDirector, type DirectorInput } from './director';
 import { resolveSegment } from './segments';
 import { pickSponsor, sponsorTickerLine } from './sponsors';
@@ -143,18 +144,26 @@ export class ShowService {
     };
 
     const baseCommentator = buildCommentator(commentatorInput);
-    const commentator = enhanceTier3(baseCommentator, commentatorInput, raceOrdinal);
-
-    const sponsor = pickSponsor(resolved.segment, raceOrdinal);
-    const jackpot = await this.jackpot.getState();
-    const jackpotLine =
-      jackpot.poolRwf > 0
-        ? ` · Sprint Jackpot ${jackpot.poolRwf.toLocaleString()} RWF`
-        : '';
+    const tier3 = enhanceTier3(baseCommentator, commentatorInput, raceOrdinal);
 
     const themeNight = themeNightById(
       (entity.themeNight as import('@marble-circuit/shared-types').ThemeNightId) ?? 'standard',
     );
+    const jackpot = await this.jackpot.getState();
+
+    const commentator = enhanceGenZ(tier3, {
+      ...commentatorInput,
+      trackId: entity.trackId,
+      themeNight,
+      jackpot,
+      raceOrdinal,
+    });
+
+    const sponsor = pickSponsor(resolved.segment, raceOrdinal);
+    const jackpotLine =
+      jackpot.poolRwf > 0
+        ? ` · Sprint Jackpot ${jackpot.poolRwf.toLocaleString()} RWF`
+        : '';
     const themeLine =
       themeNight.id !== 'standard' ? ` · ${themeNight.label}` : '';
     const cameraVoteState = await this.cameraVote.getState(entity.id);

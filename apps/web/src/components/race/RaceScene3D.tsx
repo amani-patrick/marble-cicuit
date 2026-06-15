@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
-import type { DirectorShotId } from '@marble-circuit/shared-types';
-import type { Mesh, MeshPhysicalMaterial } from 'three';
-import type { Marble, TelemetryBlob } from '@marble-circuit/shared-types';
+import type { DirectorShotId, Marble, TelemetryBlob } from '@marble-circuit/shared-types';
+import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import type { Mesh, MeshPhysicalMaterial, Texture, WebGLRenderer } from 'three';
 import {
   buildTrackSpline,
   getLeaderPose,
@@ -67,9 +67,17 @@ export function RaceScene3D({
     let disposed = false;
     let raf = 0;
     let worldBundle: WorldSceneBundle | null = null;
+    let composer: EffectComposer | null = null;
+    let envTexture: Texture | null = null;
+    let renderer: WebGLRenderer | null = null;
 
     const init = async () => {
       const THREE = await import('three');
+      const { EffectComposer } = await import('three/examples/jsm/postprocessing/EffectComposer.js');
+      const { RenderPass } = await import('three/examples/jsm/postprocessing/RenderPass.js');
+      const { UnrealBloomPass } = await import('three/examples/jsm/postprocessing/UnrealBloomPass.js');
+      const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
+
       if (disposed || !mountRef.current) return;
 
       const width = mount.clientWidth || 960;
@@ -80,7 +88,7 @@ export function RaceScene3D({
       const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 220);
       camera.position.set(0, 34, 42);
 
-      const renderer = new THREE.WebGLRenderer({
+      renderer = new THREE.WebGLRenderer({
         antialias: dpr <= 1.25,
         alpha: false,
         powerPreference: 'high-performance',
@@ -89,8 +97,16 @@ export function RaceScene3D({
       renderer.setSize(width, height, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.25;
+      renderer.toneMappingExposure = 1.35;
       mount.appendChild(renderer.domElement);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      const room = new RoomEnvironment();
+      envTexture = pmrem.fromScene(room, 0.04).texture;
+      scene.environment = envTexture;
+      const envIntensity =
+        worldId === 'kigali_neon' || worldId === 'volcano_descent' ? 2 : 1.6;
 
       const textureLoader = new THREE.TextureLoader();
       try {
@@ -104,16 +120,30 @@ export function RaceScene3D({
         worldBundle = null;
       }
 
+      composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloomStrength = worldId === 'volcano_descent' || worldId === 'kigali_neon' ? 0.55 : 0.42;
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(width, height),
+        bloomStrength,
+        0.45,
+        0.82,
+      );
+      composer.addPass(bloomPass);
+
       const marbleMeshes = new Map<string, { mesh: Mesh; mat: MeshPhysicalMaterial }>();
       const camTarget = new THREE.Vector3();
       const camPos = new THREE.Vector3();
 
       const resize = () => {
+        if (!renderer || !composer) return;
         const w = mount.clientWidth || width;
         const h = Math.round(w * (9 / 16));
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
+        composer.setSize(w, h);
+        bloomPass.resolution.set(w, h);
       };
 
       window.addEventListener('resize', resize);
@@ -163,16 +193,19 @@ export function RaceScene3D({
         for (const pose of poses) {
           let entry = marbleMeshes.get(pose.id);
           if (!entry) {
-            const geo = new THREE.SphereGeometry(0.78, 24, 24);
+            const geo = new THREE.SphereGeometry(0.78, 32, 32);
             const mat = new THREE.MeshPhysicalMaterial({
               color: pose.color,
               emissive: pose.color,
-              emissiveIntensity: 0.45,
-              metalness: 0.72,
-              roughness: 0.12,
+              emissiveIntensity: 0.35,
+              metalness: 0.85,
+              roughness: 0.08,
               clearcoat: 1,
-              clearcoatRoughness: 0.08,
-              envMapIntensity: 1.2,
+              clearcoatRoughness: 0.05,
+              envMap: envTexture,
+              envMapIntensity: envIntensity,
+              reflectivity: 1,
+              ior: 1.45,
             });
             const mesh = new THREE.Mesh(geo, mat);
             scene.add(mesh);
@@ -183,10 +216,11 @@ export function RaceScene3D({
           entry.mesh.position.set(pose.position.x, pose.position.y, pose.position.z);
           const scale = 1 + Math.min(0.3, pose.speed * 0.004);
           entry.mesh.scale.setScalar(scale);
-          entry.mat.emissiveIntensity = 0.4 + pose.speed * 0.015;
+          entry.mat.emissiveIntensity = 0.3 + pose.speed * 0.018;
+          entry.mat.envMapIntensity = 1.6 + pose.speed * 0.004;
         }
 
-        renderer.render(scene, camera);
+        composer?.render();
         raf = requestAnimationFrame(renderLoop);
       };
 
@@ -196,12 +230,15 @@ export function RaceScene3D({
         window.removeEventListener('resize', resize);
         cancelAnimationFrame(raf);
         worldBundle?.dispose();
-        renderer.dispose();
+        composer?.dispose();
+        pmrem.dispose();
+        envTexture?.dispose();
+        renderer?.dispose();
         marbleMeshes.forEach(({ mesh, mat }) => {
           mesh.geometry.dispose();
           mat.dispose();
         });
-        if (mount.contains(renderer.domElement)) {
+        if (renderer && mount.contains(renderer.domElement)) {
           mount.removeChild(renderer.domElement);
         }
       };

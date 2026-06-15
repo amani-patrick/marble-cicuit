@@ -27,6 +27,9 @@ function speakCue(cue: ShowAudioCue, offsetMs: number, spoken: Set<string>) {
     } else if (character === 'jean_pierre' || cue.voice === 'analyst') {
       utter.rate = 0.92;
       utter.pitch = 0.85;
+    } else if (character === 'amara') {
+      utter.rate = 1.18;
+      utter.pitch = 1.12;
     } else {
       utter.rate = 1.08;
       utter.pitch = 1.05;

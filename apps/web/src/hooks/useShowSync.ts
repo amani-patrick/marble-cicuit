@@ -12,7 +12,7 @@ const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:3103';
 export function useShowSync(raceId: string) {
   const [show, setShow] = useState<ShowSyncState | null>(null);
   const [visibleCaption, setVisibleCaption] = useState<string | null>(null);
-  const [captionStyle, setCaptionStyle] = useState<'normal' | 'hype' | 'winner'>('normal');
+  const [captionStyle, setCaptionStyle] = useState<'normal' | 'hype' | 'winner' | 'meme'>('normal');
   const serverOffsetRef = useRef(0);
 
   const applyShow = useCallback((next: ShowSyncState) => {

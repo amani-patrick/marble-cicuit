@@ -4,7 +4,7 @@ import styles from './BroadcastCaption.module.css';
 
 interface BroadcastCaptionProps {
   text: string | null;
-  style?: 'normal' | 'hype' | 'winner';
+  style?: 'normal' | 'hype' | 'winner' | 'meme';
   segment?: string;
   speaker?: string;
 }

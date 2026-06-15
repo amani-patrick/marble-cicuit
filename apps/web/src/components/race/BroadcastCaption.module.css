@@ -60,6 +60,13 @@
   box-shadow: 0 0 28px rgba(245, 197, 66, 0.2);
 }
 
+.meme {
+  color: #ff9ff3;
+  border-left-color: #ff6bff;
+  box-shadow: 0 0 28px rgba(255, 107, 255, 0.22);
+  font-style: italic;
+}
+
 @keyframes slideUp {
   from {
     opacity: 0;

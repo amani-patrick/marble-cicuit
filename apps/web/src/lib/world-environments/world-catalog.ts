@@ -12,6 +12,8 @@ export interface WorldMeta {
   tag: string;
   tagColor: 'primary' | 'secondary' | 'tertiary';
   physicsHook: string;
+  recordTime: string;
+  stars: number;
   backdrop: string;
   accent: string;
   rail: string;
@@ -25,6 +27,8 @@ export const WORLD_CATALOG: Record<WorldTrackId, WorldMeta> = {
     tag: 'STANDARD',
     tagColor: 'primary',
     physicsHook: 'Balanced Grip',
+    recordTime: '00:42.15',
+    stars: 3,
     backdrop: '/worlds/kigali_neon.jpg',
     accent: '#d2bbff',
     rail: '#4cd7f6',
@@ -36,6 +40,8 @@ export const WORLD_CATALOG: Record<WorldTrackId, WorldMeta> = {
     tag: 'CURRENT SELECTION',
     tagColor: 'primary',
     physicsHook: 'Cyber Friction',
+    recordTime: '00:42.15',
+    stars: 3,
     backdrop: '/worlds/kigali_neon.jpg',
     accent: '#d2bbff',
     rail: '#00f5ff',
@@ -47,6 +53,8 @@ export const WORLD_CATALOG: Record<WorldTrackId, WorldMeta> = {
     tag: 'HIGH RISK',
     tagColor: 'secondary',
     physicsHook: 'Heat Zones',
+    recordTime: '01:05.32',
+    stars: 5,
     backdrop: '/worlds/volcano_descent.jpg',
     accent: '#ff6b35',
     rail: '#ff2200',
@@ -58,6 +66,8 @@ export const WORLD_CATALOG: Record<WorldTrackId, WorldMeta> = {
     tag: 'TECHNICAL',
     tagColor: 'tertiary',
     physicsHook: 'Low Friction',
+    recordTime: '00:58.84',
+    stars: 4,
     backdrop: '/worlds/rainforest_rush.jpg',
     accent: '#39ff88',
     rail: '#00ff66',
@@ -69,6 +79,8 @@ export const WORLD_CATALOG: Record<WorldTrackId, WorldMeta> = {
     tag: 'TECHNICAL',
     tagColor: 'tertiary',
     physicsHook: 'Zero Friction',
+    recordTime: '01:12.45',
+    stars: 5,
     backdrop: '/worlds/glacier_run.jpg',
     accent: '#acedff',
     rail: '#4cd7f6',
@@ -80,6 +92,8 @@ export const WORLD_CATALOG: Record<WorldTrackId, WorldMeta> = {
     tag: 'HIGH RISK',
     tagColor: 'secondary',
     physicsHook: 'Mirage Splits',
+    recordTime: '00:52.12',
+    stars: 4,
     backdrop: '/worlds/sahara_sprint.jpg',
     accent: '#ffc640',
     rail: '#ffaa00',
@@ -87,6 +101,20 @@ export const WORLD_CATALOG: Record<WorldTrackId, WorldMeta> = {
   },
 };
 
+export const WORLD_GRID_ORDER: WorldTrackId[] = [
+  'kigali_neon',
+  'volcano_descent',
+  'rainforest_rush',
+  'sahara_sprint',
+  'glacier_run',
+  'kigali_circuit',
+];
+
+export function listWorlds(): WorldMeta[] {
+  return WORLD_GRID_ORDER.map((id) => WORLD_CATALOG[id]);
+}
+
+/** Server race rotation order (matches track-data). */
 export const WORLD_ROTATION: WorldTrackId[] = [
   'kigali_circuit',
   'volcano_descent',

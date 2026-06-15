@@ -161,7 +161,7 @@ export default function LobbyPage() {
           <Link href="/" className="active">
             Races
           </Link>
-          <Link href="/">Betting</Link>
+          <Link href="/worlds">Worlds</Link>
         </nav>
         <div className={styles.topStats}>
           <div className={styles.statBlock}>
