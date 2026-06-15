@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_12 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_12" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_12');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  (function() {
+  const container = document.getElementById('threejs-container-ANIMATION_3');
+  if (!container) return;
+  
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0d0d1a); // Deep Midnight
+
+  const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+  camera.position.set(0, 15, 30);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(window.devicePixelRatio || 1);
+  container.appendChild(renderer.domElement);
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0x404040, 2);
+  scene.add(ambientLight);
+
+  const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5);
+  directionalLight.position.set(10, 20, 10);
+  scene.add(directionalLight);
+
+  // Track (Kigali Circuit style - Neon)
+  const trackGeometry = new THREE.TorusGeometry(10, 3, 16, 100);
+  const trackMaterial = new THREE.MeshPhongMaterial({ 
+      color: 0x1a1a2e, 
+      shininess: 100,
+      transparent: true,
+      opacity: 0.8
+  });
+  const track = new THREE.Mesh(trackGeometry, trackMaterial);
+  track.rotation.x = Math.PI / 2;
+  scene.add(track);
+
+  // Neon edges for track
+  const wireframe = new THREE.EdgesGeometry(trackGeometry);
+  const line = new THREE.LineSegments(wireframe, new THREE.LineBasicMaterial({ color: 0x7c3aed }));
+  line.rotation.x = Math.PI / 2;
+  scene.add(line);
+
+  // Marbles
+  const marbleCount = 8;
+  const marbles = [];
+  const colors = [0xff0000, 0x00ff00, 0x0000ff, 0xffff00, 0xff00ff, 0x00ffff, 0xffa500, 0xffffff];
+
+  for (let i = 0; i < marbleCount; i++) {
+      const geometry = new THREE.SphereGeometry(0.5, 32, 32);
+      const material = new THREE.MeshStandardMaterial({ 
+          color: colors[i],
+          metalness: 0.8,
+          roughness: 0.2,
+          emissive: colors[i],
+          emissiveIntensity: 0.5
+      });
+      const marble = new THREE.Mesh(geometry, material);
+      
+      const angle = (i / marbleCount) * Math.PI * 2;
+      marble.position.set(Math.cos(angle) * 10, 0.5, Math.sin(angle) * 10);
+      
+      scene.add(marble);
+      marbles.push({
+          mesh: marble,
+          angle: angle,
+          speed: 0.01 + Math.random() * 0.02,
+          offset: i * 0.5
+      });
+  }
+
+  // State Management
+  window.cameraMode = 'BROADCAST'; 
+  window.targetMarbleIndex = 0;
+
+  function animate() {
+      requestAnimationFrame(animate);
+      
+      const time = Date.now() * 0.001;
+      
+      // Update Marbles
+      marbles.forEach((m, i) => {
+          m.angle += m.speed;
+          m.mesh.position.x = Math.cos(m.angle) * 10;
+          m.mesh.position.z = Math.sin(m.angle) * 10;
+          m.mesh.position.y = 0.5 + Math.sin(time + m.offset) * 0.2;
+          
+          m.mesh.rotation.x += 0.1;
+          m.mesh.rotation.z += 0.1;
+      });
+
+      // Update Camera
+      if (window.cameraMode === 'BROADCAST') {
+          camera.position.set(20 * Math.cos(time * 0.2), 15, 20 * Math.sin(time * 0.2));
+          camera.lookAt(0, 0, 0);
+      } else if (window.cameraMode === 'FOLLOW') {
+          const target = marbles[window.targetMarbleIndex].mesh.position;
+          const angle = marbles[window.targetMarbleIndex].angle;
+          const offset = new THREE.Vector3(
+              Math.cos(angle) * 4,
+              2.5,
+              Math.sin(angle) * 4
+          );
+          camera.position.lerp(target.clone().add(offset), 0.1);
+          camera.lookAt(target);
+      } else if (window.cameraMode === 'OVERHEAD') {
+          camera.position.lerp(new THREE.Vector3(0, 25, 0), 0.1);
+          camera.lookAt(0, 0, 0);
+      }
+
+      renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize', () => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+  });
+})();
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_12 -->
+</body>
+</html>

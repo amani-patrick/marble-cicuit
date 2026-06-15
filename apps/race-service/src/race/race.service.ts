@@ -17,6 +17,7 @@ import { ShowService } from '../show/show.service';
 import { LeagueService } from '../league/league.service';
 import { resolveThemeNight } from '../theme/nights';
 import { CameraVoteService } from '../engagement/camera-vote.service';
+import { WORLD_TRACK_ROTATION } from '@marble-circuit/track-data';
 import { DEFAULT_MARBLE_IDS } from '../marbles/marble-catalog';
 import { buildSyncState as computeSyncState, startsInMs as msUntilStart, toRaceDto } from './race-sync.util';
 
@@ -128,7 +129,7 @@ export class RaceService {
     const theme = resolveThemeNight(scheduledAt);
     const trackId =
       theme.trackId ??
-      (completedCount > 0 && completedCount % 3 === 0 ? 'kigali_neon' : 'kigali_circuit');
+      WORLD_TRACK_ROTATION[completedCount % WORLD_TRACK_ROTATION.length];
 
     const entity = this.races.create({
       id: `mc_${randomBytes(4).toString('hex')}`,

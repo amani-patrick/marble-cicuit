@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MARBLE CIRCUIT - Live Race &amp; Betting</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "tertiary-container": "#007184",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "on-secondary-fixed": "#261a00",
+                        "on-surface": "#e8dfee",
+                        "on-error": "#690005",
+                        "tertiary": "#4cd7f6",
+                        "surface": "#15121b",
+                        "outline-variant": "#4a4455",
+                        "primary-container": "#7c3aed",
+                        "tertiary-fixed": "#acedff",
+                        "on-secondary": "#402d00",
+                        "on-tertiary-container": "#b7efff",
+                        "inverse-surface": "#e8dfee",
+                        "surface-container-highest": "#37333e",
+                        "on-primary": "#3f008e",
+                        "on-secondary-container": "#5a4100",
+                        "primary-fixed-dim": "#d2bbff",
+                        "error": "#ffb4ab",
+                        "background": "#15121b",
+                        "secondary-fixed-dim": "#f9bd22",
+                        "secondary": "#ffc640",
+                        "on-background": "#e8dfee",
+                        "surface-tint": "#d2bbff",
+                        "surface-variant": "#37333e",
+                        "inverse-primary": "#732ee4",
+                        "on-primary-container": "#ede0ff",
+                        "surface-container-low": "#1d1a24",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#100d16",
+                        "secondary-fixed": "#ffdf9f",
+                        "surface-bright": "#3c3742",
+                        "on-tertiary-fixed": "#001f26",
+                        "surface-container": "#221e28",
+                        "on-primary-fixed": "#25005a",
+                        "outline": "#958da1",
+                        "on-surface-variant": "#ccc3d8",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#2c2833",
+                        "secondary-container": "#e3aa00",
+                        "primary": "#d2bbff",
+                        "inverse-on-surface": "#332f39",
+                        "on-tertiary": "#003640",
+                        "primary-fixed": "#eaddff",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "surface-dim": "#15121b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "sm": "16px",
+                        "lg": "32px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "xl": "48px",
+                        "md": "24px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Sora"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "display-sm": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "display-sm": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neon-glow-purple { text-shadow: 0 0 10px rgba(210, 187, 255, 0.6); }
+        .neon-glow-gold { text-shadow: 0 0 10px rgba(255, 198, 64, 0.6); }
+        .glass-card {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(210, 187, 255, 0.1);
+        }
+        .glass-header {
+            background: rgba(21, 18, 27, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @keyframes pulse-gold {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-gold { animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        
+        #threejs-container-ANIMATION_3 canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/60 backdrop-blur-xl border-b border-primary/30 shadow-[0_0_15px_rgba(210,187,255,0.3)]">
+<div class="flex items-center gap-xl">
+<h1 class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary italic">MARBLE CIRCUIT</h1>
+<nav class="hidden md:flex gap-md">
+<a class="font-headline-sm text-headline-sm text-primary border-b-2 border-primary pb-1 transition-all duration-300 ease-out active:scale-95" href="#">Races</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors transition-all duration-300 ease-out active:scale-95" href="#">Roster</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors transition-all duration-300 ease-out active:scale-95" href="#">Betting</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors transition-all duration-300 ease-out active:scale-95" href="#">Wallet</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hidden sm:flex items-center gap-xs px-md py-xs bg-primary text-on-primary rounded-full font-label-md transition-all duration-300 ease-out active:scale-95 hover:bg-primary-container/20">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+            Connect Wallet
+        </button>
+<button class="p-xs text-primary transition-all duration-300 ease-out active:scale-95 hover:bg-primary-container/20 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-20 lg:pb-0 min-h-screen grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-0">
+<!-- Left: Race Viewer & Content -->
+<section class="flex flex-col h-full overflow-y-auto scrollbar-hide">
+<!-- Three.js Viewport (Integrated Simulation) -->
+<div class="relative w-full aspect-video lg:h-[665px] bg-surface-container-lowest overflow-hidden">
+<!-- Container for Three.js -->
+<div class="absolute inset-0" id="threejs-container-ANIMATION_3"></div>
+<!-- HUD Overlays -->
+<div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-md">
+<!-- Top HUD -->
+<div class="flex justify-between items-start">
+<div class="glass-card px-md py-xs rounded-lg flex flex-col gap-0 border-primary/20 pointer-events-auto">
+<span class="font-label-sm text-primary animate-pulse neon-glow-purple">RACE IN PROGRESS</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-sm text-display-sm text-on-surface">LAP 03</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 05</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs items-end pointer-events-auto">
+<!-- Mini Leaderboard -->
+<div class="glass-card rounded-xl p-xs flex flex-col gap-base w-48 border-tertiary/20">
+<div class="flex items-center justify-between px-xs py-1 bg-surface-container-high rounded-lg">
+<span class="font-label-sm text-secondary">01</span>
+<span class="font-label-sm text-on-surface flex-1 ml-2">Ruby Rush</span>
+<div class="w-2 h-2 rounded-full bg-[#ff4d4d] shadow-[0_0_8px_#ff4d4d]"></div>
+</div>
+<div class="flex items-center justify-between px-xs py-1 bg-surface-container-high/50 rounded-lg">
+<span class="font-label-sm text-on-surface-variant">02</span>
+<span class="font-label-sm text-on-surface flex-1 ml-2">Cobalt Blur</span>
+<div class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#4cd7f6]"></div>
+</div>
+<div class="flex items-center justify-between px-xs py-1 bg-surface-container-high/50 rounded-lg">
+<span class="font-label-sm text-on-surface-variant">03</span>
+<span class="font-label-sm text-on-surface flex-1 ml-2">Emerald Dash</span>
+<div class="w-2 h-2 rounded-full bg-[#4dff88] shadow-[0_0_8px_#4dff88]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom HUD Controls -->
+<div class="flex justify-center gap-sm pointer-events-auto">
+<div class="glass-card rounded-full p-1 flex gap-1">
+<button class="px-md py-xs rounded-full font-label-md bg-primary text-on-primary shadow-lg transition-transform active:scale-95" onclick="window.cameraMode = 'BROADCAST'">Broadcast</button>
+<button class="px-md py-xs rounded-full font-label-md text-on-surface hover:bg-surface-variant/50 transition-colors" onclick="window.cameraMode = 'FOLLOW'">Follow</button>
+<button class="px-md py-xs rounded-full font-label-md text-on-surface hover:bg-surface-variant/50 transition-colors" onclick="window.cameraMode = 'OVERHEAD'">Overhead</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Marble Roster & Pools -->
+<div class="p-margin-desktop space-y-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined">groups</span>
+                    MARBLE ROSTER
+                </h2>
+<div class="flex gap-xs">
+<span class="bg-tertiary-container/30 text-tertiary font-label-sm px-xs py-1 rounded-full border border-tertiary/20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-pulse"></span>
+                        LIVE POOLS
+                    </span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md">
+<!-- Marble Card 1 -->
+<div class="glass-card p-md rounded-xl hover:translate-y-[-4px] transition-transform group">
+<div class="flex justify-between items-start mb-sm">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ff4d4d] to-[#990000] border-2 border-white/20 shadow-[0_0_15px_rgba(255,77,77,0.4)]"></div>
+<div class="text-right">
+<span class="block font-label-sm text-on-surface-variant">WIN PROB.</span>
+<span class="block font-label-md text-secondary">32.4%</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Ruby Rush</h3>
+<div class="flex justify-between items-center bg-surface-container-low p-xs rounded-lg">
+<span class="font-label-sm text-on-surface-variant">Pool Weight</span>
+<span class="font-label-md text-primary">12.5 ETH</span>
+</div>
+</div>
+<!-- Marble Card 2 -->
+<div class="glass-card p-md rounded-xl hover:translate-y-[-4px] transition-transform group">
+<div class="flex justify-between items-start mb-sm">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#4cd7f6] to-[#005a70] border-2 border-white/20 shadow-[0_0_15px_rgba(76,215,246,0.4)]"></div>
+<div class="text-right">
+<span class="block font-label-sm text-on-surface-variant">WIN PROB.</span>
+<span class="block font-label-md text-secondary">28.1%</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Cobalt Blur</h3>
+<div class="flex justify-between items-center bg-surface-container-low p-xs rounded-lg">
+<span class="font-label-sm text-on-surface-variant">Pool Weight</span>
+<span class="font-label-md text-primary">10.2 ETH</span>
+</div>
+</div>
+<!-- Marble Card 3 -->
+<div class="glass-card p-md rounded-xl hover:translate-y-[-4px] transition-transform group">
+<div class="flex justify-between items-start mb-sm">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#4dff88] to-[#008033] border-2 border-white/20 shadow-[0_0_15px_rgba(77,255,136,0.4)]"></div>
+<div class="text-right">
+<span class="block font-label-sm text-on-surface-variant">WIN PROB.</span>
+<span class="block font-label-md text-secondary">15.7%</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Emerald Dash</h3>
+<div class="flex justify-between items-center bg-surface-container-low p-xs rounded-lg">
+<span class="font-label-sm text-on-surface-variant">Pool Weight</span>
+<span class="font-label-md text-primary">5.8 ETH</span>
+</div>
+</div>
+<!-- Marble Card 4 -->
+<div class="glass-card p-md rounded-xl hover:translate-y-[-4px] transition-transform group">
+<div class="flex justify-between items-start mb-sm">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ffdf9f] to-[#b37700] border-2 border-white/20 shadow-[0_0_15px_rgba(255,223,159,0.4)]"></div>
+<div class="text-right">
+<span class="block font-label-sm text-on-surface-variant">WIN PROB.</span>
+<span class="block font-label-md text-secondary">12.0%</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Golden Glider</h3>
+<div class="flex justify-between items-center bg-surface-container-low p-xs rounded-lg">
+<span class="font-label-sm text-on-surface-variant">Pool Weight</span>
+<span class="font-label-md text-primary">4.1 ETH</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right: Betting Sidebar & Social -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-64px)] bg-surface-container-low border-l border-outline-variant/20">
+<!-- Betting Slip Section -->
+<div class="p-md border-b border-outline-variant/20 space-y-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">monetization_on</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">PLACE BET</h2>
+</div>
+<div class="flex gap-xs bg-surface-container rounded-lg p-1">
+<button class="flex-1 py-xs rounded-md font-label-md bg-secondary text-on-secondary shadow-sm">Win</button>
+<button class="flex-1 py-xs rounded-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors">Place</button>
+<button class="flex-1 py-xs rounded-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors">Show</button>
+</div>
+<div class="space-y-sm">
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant">SELECT MARBLE</label>
+<select class="w-full bg-surface-container-highest border-primary/30 rounded-lg font-body-md text-on-surface p-sm focus:ring-primary focus:border-primary">
+<option>Ruby Rush (1.5x)</option>
+<option>Cobalt Blur (2.1x)</option>
+<option>Emerald Dash (4.5x)</option>
+<option>Golden Glider (8.0x)</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant">WAGER AMOUNT (ETH)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-primary/30 rounded-lg font-label-md text-primary p-sm pl-md pr-16 focus:ring-primary focus:border-primary" type="text" value="0.05"/>
+<span class="absolute right-sm top-1/2 -translate-y-1/2 font-label-sm text-on-surface-variant">MAX</span>
+</div>
+</div>
+<div class="bg-primary-container/10 border border-primary/20 rounded-xl p-md flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-on-surface-variant">Potential Payout</span>
+<span class="font-label-md text-secondary">0.075 ETH</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-on-surface-variant">Platform Fee</span>
+<span class="font-label-md text-on-surface-variant">0.001 ETH</span>
+</div>
+</div>
+<button class="w-full py-md bg-secondary hover:bg-secondary-container transition-colors rounded-xl font-headline-sm text-on-secondary shadow-[0_0_20px_rgba(255,198,64,0.3)] active:scale-95 duration-200">
+                    SUBMIT BET
+                </button>
+</div>
+</div>
+<!-- Social Feed Section -->
+<div class="flex-1 flex flex-col min-h-0">
+<div class="p-md flex items-center justify-between border-b border-outline-variant/10">
+<h3 class="font-label-md text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+                    LIVE CHAT
+                </h3>
+<span class="text-label-sm text-on-surface-variant">1,204 watching</span>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-md scrollbar-hide">
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-bright flex-shrink-0">
+<img alt="avatar" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvxZ8JIX1AnZUKfMVlYDEyuk4mOLNkE4B7EppzpCS5sPjHMx20qbq0jnuodFiIlDUWGj5ahfwIwoSjYdQwMAQuqnK7GnVKxx3p76GYgepaC6Jzrw_jttUxIFyGYqxhQOX66FUXw4f9S29Wv5wkl0NQVHrrzOMlc8Cam173hbRIRVuurNcHfLWQXimJyjMdPC7IhUiO1MiSkDmxMu8KmOzf0lX3Wvr5jCzqOQchhtkSIOdasMArip6WQlckvDnOYxG9-JKj8UWrnoKv"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-xs">
+<span class="font-label-md text-primary">Racer_X</span>
+<span class="text-[10px] text-on-surface-variant">12:04</span>
+</div>
+<p class="text-body-md text-on-surface-variant bg-surface-container p-sm rounded-r-xl rounded-bl-xl">Ruby Rush is looking insanely fast on the curves today! 🏎️💨</p>
+</div>
+</div>
+<div class="flex flex-col items-center py-xs">
+<div class="px-md py-1 bg-secondary/10 border border-secondary/20 rounded-full flex items-center gap-xs">
+<span class="font-label-sm text-secondary">WhaleAlert:</span>
+<span class="font-label-sm text-on-surface">User772 bet 2.5 ETH on <span class="text-[#ff4d4d]">Ruby Rush</span></span>
+</div>
+</div>
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-bright flex-shrink-0">
+<img alt="avatar" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1ugAOGZpMi3dlzF4iN26a1ofWTJcB-unU9Obn0VcYL0wPZU8XOBckh3eU_5DPRtoJfb0ZbctOD6d5Bjm5yygSSkwgkar1fK6s9n3wFhRKR4OiW0YjC4u_4o6_m2uJCZgV_geuKGQ_O0adEZNUfAxFnk-NDVze9B5yA3wQLz4ACFxD_ENC-lUhI03JsYv0BjO_gGonTRFhcRR0oyptAzFhPZw0ng1g4luRGJW3Ph9h9F0uaCwEeWfF23oRBBAbUY-ejCq0ivl6nSJ8"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-xs">
+<span class="font-label-md text-tertiary">PixelBoi</span>
+<span class="text-[10px] text-on-surface-variant">12:05</span>
+</div>
+<p class="text-body-md text-on-surface-variant bg-surface-container p-sm rounded-r-xl rounded-bl-xl">Cobalt Blur always wins the 5th lap. Watch out.</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-bright flex-shrink-0">
+<img alt="avatar" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJose3Fi5NeodhBTyAWNNj1b8UdMv6luDqbLiTcNSn6MZufNvszFwL6cy8UnAicGde9vk5G8XgOQmoJpXlpIobbn_MlonHlFGTF6TY1fHuPpVqDaOP7xwoB1d_qHgrF-0rtphGgN4z6NZRgZGfioJYo4HZVvqvPFslYGGGSOWFkxr9B00l1ioe0PR0fEyiYTvVNUC_QsivQP9GSBu-FNmWcEZqckBNJPKzO3mBB35axy9oGxO1fFGmODJz38LsZfZgR8NNVNBP-hcx"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-xs">
+<span class="font-label-md text-primary">Alpha_Max</span>
+<span class="text-[10px] text-on-surface-variant">12:06</span>
+</div>
+<p class="text-body-md text-on-surface-variant bg-surface-container p-sm rounded-r-xl rounded-bl-xl">Emerald Dash stuck behind the bumper... rip my bet.</p>
+</div>
+</div>
+</div>
+<div class="p-md">
+<div class="relative">
+<input class="w-full bg-surface-container border-outline-variant/20 rounded-full py-xs px-md pr-12 font-body-md text-on-surface focus:ring-primary focus:border-primary" placeholder="Type a message..." type="text"/>
+<button class="absolute right-1 top-1/2 -translate-y-1/2 p-2 text-primary hover:bg-primary-container/20 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 pb-safe bg-surface-container-highest/90 backdrop-blur-lg border-t border-primary/20 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<button class="flex flex-col items-center justify-center text-primary font-bold scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined">play_circle</span>
+<span class="font-label-sm-mobile text-[10px]">Live</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-200">
+<span class="material-symbols-outlined">monetization_on</span>
+<span class="font-label-sm-mobile text-[10px]">Betting</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-200">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm-mobile text-[10px]">Roster</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-200">
+<span class="material-symbols-outlined">wallet</span>
+<span class="font-label-sm-mobile text-[10px]">Wallet</span>
+</button>
+</nav>
+<!-- Three.js Simulation Script Integrated -->
+
+<script>
+    // Micro-interactions and real-time feel
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.classList.add('scale-95');
+            setTimeout(() => this.classList.remove('scale-95'), 100);
+        });
+    });
+
+    // Simulating live data pulsing for pool weights
+    setInterval(() => {
+        const pools = document.querySelectorAll('.glass-card .font-label-md.text-primary');
+        pools.forEach(pool => {
+            if (Math.random() > 0.7) {
+                const current = parseFloat(pool.innerText);
+                const newVal = (current + (Math.random() * 0.1)).toFixed(1);
+                pool.innerText = newVal + ' ETH';
+                pool.classList.add('text-secondary');
+                setTimeout(() => pool.classList.remove('text-secondary'), 1000);
+            }
+        });
+    }, 3000);
+</script>
+</body></html>

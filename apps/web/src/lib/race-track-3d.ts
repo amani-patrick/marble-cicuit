@@ -1,4 +1,6 @@
 import type { Marble, TelemetryBlob } from '@marble-circuit/shared-types';
+import { buildWorldSpline } from '@/lib/world-environments/splines';
+import { resolveWorldTrackId } from '@/lib/world-environments/world-catalog';
 
 export interface Vec3 {
   x: number;
@@ -15,21 +17,8 @@ export interface MarblePose3D {
   name: string;
 }
 
-const TRACK_POINTS = 160;
-
-export function buildTrackSpline(): Vec3[] {
-  const points: Vec3[] = [];
-  for (let i = 0; i <= TRACK_POINTS; i += 1) {
-    const t = i / TRACK_POINTS;
-    const angle = t * Math.PI * 4.2;
-    const radius = 18 - t * 4;
-    const height = 28 - t * 52;
-    const x = Math.cos(angle) * radius + Math.sin(t * Math.PI * 3) * 2.5;
-    const z = Math.sin(angle) * radius + Math.cos(t * Math.PI * 2.4) * 2;
-    const y = height + Math.sin(t * Math.PI * 6) * 1.2;
-    points.push({ x, y, z });
-  }
-  return points;
+export function buildTrackSpline(trackId = 'kigali_circuit'): Vec3[] {
+  return buildWorldSpline(resolveWorldTrackId(trackId));
 }
 
 function lerp(a: number, b: number, t: number): number {

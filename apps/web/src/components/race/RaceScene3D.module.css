@@ -2,9 +2,15 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 14px;
+  min-height: 360px;
+  border-radius: 16px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 20%, rgba(155, 89, 255, 0.12), #050510 65%);
+  border: 1px solid rgba(210, 187, 255, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(124, 58, 237, 0.12),
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    inset 0 0 80px rgba(124, 58, 237, 0.06);
+  background: var(--bg-dim);
 }
 
 .wrap canvas {

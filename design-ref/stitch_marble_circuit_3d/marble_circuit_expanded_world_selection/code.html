@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KIGALI NEON RACING | World Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#261a00",
+                        "surface-tint": "#d2bbff",
+                        "surface-dim": "#15121b",
+                        "secondary-fixed-dim": "#f9bd22",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "surface-container-low": "#1d1a24",
+                        "on-secondary": "#402d00",
+                        "on-background": "#e8dfee",
+                        "surface-container": "#221e28",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "inverse-primary": "#732ee4",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#2c2833",
+                        "background": "#15121b",
+                        "inverse-surface": "#e8dfee",
+                        "surface-container-highest": "#37333e",
+                        "on-tertiary": "#003640",
+                        "primary-container": "#7c3aed",
+                        "on-primary": "#3f008e",
+                        "on-surface": "#e8dfee",
+                        "surface-container-lowest": "#100d16",
+                        "primary-fixed": "#eaddff",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#ccc3d8",
+                        "on-secondary-container": "#5a4100",
+                        "on-tertiary-fixed": "#001f26",
+                        "error-container": "#93000a",
+                        "outline": "#958da1",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-tertiary-container": "#b7efff",
+                        "on-primary-fixed": "#25005a",
+                        "surface-bright": "#3c3742",
+                        "tertiary": "#4cd7f6",
+                        "secondary-container": "#e3aa00",
+                        "tertiary-fixed": "#acedff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-variant": "#37333e",
+                        "outline-variant": "#4a4455",
+                        "primary": "#d2bbff",
+                        "on-primary-container": "#ede0ff",
+                        "tertiary-container": "#007184",
+                        "inverse-on-surface": "#332f39",
+                        "secondary": "#ffc640",
+                        "surface": "#15121b",
+                        "secondary-fixed": "#ffdf9f",
+                        "on-secondary-fixed-variant": "#5c4300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "xl": "48px",
+                        "md": "24px",
+                        "base": "4px",
+                        "container-max": "1440px",
+                        "lg": "32px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "display-sm": ["Sora"],
+                        "display-lg-mobile": ["Sora"],
+                        "body-md": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-sm": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-sm": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(210, 187, 255, 0.1);
+        }
+        .neon-glow-primary { box-shadow: 0 0 20px rgba(210, 187, 255, 0.3); }
+        .neon-glow-secondary { box-shadow: 0 0 20px rgba(255, 198, 64, 0.3); }
+        .neon-glow-tertiary { box-shadow: 0 0 20px rgba(76, 215, 246, 0.3); }
+        .neon-glow-error { box-shadow: 0 0 20px rgba(255, 180, 171, 0.3); }
+        
+        .circuit-mask {
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .animate-glow { animation: pulse-glow 3s infinite ease-in-out; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary selection:text-on-primary overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-[100] bg-background/60 backdrop-blur-xl border-b border-primary/30 shadow-[0_0_12px_rgba(210,187,255,0.2)] flex justify-between items-center px-margin-desktop py-4">
+<div class="font-headline-lg text-headline-lg font-black text-primary uppercase tracking-tighter">
+            KIGALI NEON RACING
+        </div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="text-primary font-bold font-label-md text-label-md hover:text-secondary hover:transition-colors transition-all duration-300" href="#">WORLD MAP</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary hover:transition-colors transition-all duration-300" href="#">TELEMETRY</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary hover:transition-colors transition-all duration-300" href="#">GARAGE</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:text-secondary transition-colors" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:text-secondary transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Header Section -->
+<header class="mb-xl text-center md:text-left">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-xs">Select Circuit</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Choose your environment. Each track features unique physics modifications and atmospheric hazards that will test your precision.
+            </p>
+</header>
+<!-- World Selection Bento Grid / Carousel -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg h-full">
+<!-- Kigali Neon (Active/Primary) -->
+<div class="group relative flex flex-col glass-card rounded-xl overflow-hidden border-2 border-primary neon-glow-primary transition-all duration-500 hover:scale-[1.02] cursor-pointer">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70" data-alt="A futuristic cityscape at night with neon purple and cyan lighting reflecting off sleek, wet metallic surfaces. High-tech architecture looms in the background with glowing digital interfaces integrated into the buildings. The atmosphere is vibrant and high-energy, perfectly capturing the Kigali Neon aesthetic with deep shadows and intense electric glows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-u5tgQcx4E6TufIgELXDRiCR0YhtU-G9QEYs6eYh2wucy85gvaQvCeyFJvGunMids3FRJ-ocAeuXUyFJGSU_7vX_6kBQD82GtkLgnba9Pofpah7U_KIGsAV2kTh7w_xcUmTQu8TPuxPjUXC76ZupbNQkZy5EuNrAucY2ddLCEQhHiQR6He4WxVoXGaWWD9SWhNb-S4LWts5s7cSKZZXwJrHeeCGorS_e17pNvHBkDnNMdFbFVOsicvPnBfLAZZR_8gFV0BBTo6Jvb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 p-lg mt-auto">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="inline-block px-sm py-1 bg-primary text-on-primary font-label-sm text-label-sm rounded-full mb-xs">CURRENT SELECTION</span>
+<h2 class="font-display-sm text-display-sm text-primary uppercase">KIGALI NEON</h2>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div class="glass-card p-sm rounded-lg border-primary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Physics Hook</p>
+<p class="font-label-md text-label-md text-primary">Cyber Friction</p>
+</div>
+<div class="glass-card p-sm rounded-lg border-primary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Record Time</p>
+<p class="font-label-md text-label-md text-primary">00:42.15</p>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-bold font-headline-sm text-headline-sm rounded-xl hover:bg-primary-container transition-all active:scale-95 shadow-[0_0_15px_rgba(210,187,255,0.4)]">
+                        SELECTED
+                    </button>
+</div>
+</div>
+<!-- Volcano Descent -->
+<div class="group relative flex flex-col glass-card rounded-xl overflow-hidden border border-secondary/30 hover:border-secondary transition-all duration-500 hover:scale-[1.02] hover:neon-glow-secondary cursor-pointer">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr36moOgmZSztW4wM4VRSGTPmL27PiYKISJoKZbCa_XiS8xqgvyI68VgA0QVIy-QNj6bmYYIv6ewPa9rP2NJ-U8yIvXzSRyGQZ2QNsgJS3V8AIgfh8_t_yTh00WvRiaGZkPdZXL9ZzCVfaa4hXQE08LxL7dWZMGCDOjjKsgk7_ewmA6m5ov4CGPOuS9AxL4mAYhihux7YdgEPjpkbSx9tVJ5TTMC_Zb4reEMENx9vMXEklzFMaBdTO4affD84_xB4m-cs7OQRXdAv7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 p-lg mt-auto">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="inline-block px-sm py-1 bg-secondary text-on-secondary font-label-sm text-label-sm rounded-full mb-xs">HIGH RISK</span>
+<h2 class="font-display-sm text-display-sm text-secondary uppercase">VOLCANO DESCENT</h2>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div class="glass-card p-sm rounded-lg border-secondary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Physics Hook</p>
+<p class="font-label-md text-label-md text-secondary">Heat Zones</p>
+</div>
+<div class="glass-card p-sm rounded-lg border-secondary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Record Time</p>
+<p class="font-label-md text-label-md text-secondary">01:05.32</p>
+</div>
+</div>
+<button class="w-full py-4 bg-secondary text-on-secondary font-bold font-headline-sm text-headline-sm rounded-xl hover:brightness-110 transition-all active:scale-95">
+                        SELECT TRACK
+                    </button>
+</div>
+</div>
+<!-- Rainforest Rush -->
+<div class="group relative flex flex-col glass-card rounded-xl overflow-hidden border border-tertiary/30 hover:border-tertiary transition-all duration-500 hover:scale-[1.02] hover:neon-glow-tertiary cursor-pointer">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_4d8m1VmNQG9pOlHAl7lIl85dB9uSCK0tjgR71UxDiH1_iY_s6AydSTEyGR-7J6hb2SPDhVP0QdBD4iiOFG6axG9cWreTFZ3TydUIbioxNfhiqRDwd5_pISKCa_djwKU1aS-XwiA_YAGnHzLJOHDiWKaWijvmTfAP9YpCezXmmuF7a1UghuAKwE_vlMn80imukjp5iku5Ln-CfRw9UIy2QI_i5ZSqCO4SUU1wAEIry89-EuIJSdDXFLVZHUSfekMO5sHM7oNr6qae"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 p-lg mt-auto">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="inline-block px-sm py-1 bg-tertiary text-on-tertiary font-label-sm text-label-sm rounded-full mb-xs">TECHNICAL</span>
+<h2 class="font-display-sm text-display-sm text-tertiary uppercase">RAINFOREST RUSH</h2>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div class="glass-card p-sm rounded-lg border-tertiary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Physics Hook</p>
+<p class="font-label-md text-label-md text-tertiary">Low Friction</p>
+</div>
+<div class="glass-card p-sm rounded-lg border-tertiary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Record Time</p>
+<p class="font-label-md text-label-md text-tertiary">00:58.84</p>
+</div>
+</div>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-bold font-headline-sm text-headline-sm rounded-xl hover:brightness-110 transition-all active:scale-95">
+                        SELECT TRACK
+                    </button>
+</div>
+</div>
+<!-- Sahara Sprint -->
+<div class="group relative flex flex-col glass-card rounded-xl overflow-hidden border border-secondary/30 hover:border-secondary transition-all duration-500 hover:scale-[1.02] hover:neon-glow-secondary cursor-pointer">
+<div class="absolute inset-0 z-0">
+<img alt="Sahara Sprint Track" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKm72cyFg47cu1-5TAt-BpsUiAuUUvblWMRkHd9LuzbuyNSZVRD-YDfLkNWIj2EMavsVxwAJvggN7WbDecUsRYk90IU6uZAkdTvKuwv9-o7qP58HdlvHlV9NUs361JmlRpDjq-BMmaXPLAHcAY1DbW187A6BkOjjCWozcOn2qiG0kKKCcKQthOsRmjSdIIwYk6kyvuSoB0I2ttM4VSFPnbrRCVZCuYZf-x8F_8aOZ6nRy3z2crnkD65kO4SVz974PvjN2dFum4Klph"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 p-lg mt-auto">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="inline-block px-sm py-1 bg-secondary text-on-secondary font-label-sm text-label-sm rounded-full mb-xs">HIGH RISK</span>
+<h2 class="font-display-sm text-display-sm text-secondary uppercase">SAHARA SPRINT</h2>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div class="glass-card p-sm rounded-lg border-secondary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Physics Hook</p>
+<p class="font-label-md text-label-md text-secondary">Mirage Splits</p>
+</div>
+<div class="glass-card p-sm rounded-lg border-secondary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Record Time</p>
+<p class="font-label-md text-label-md text-secondary">00:52.12</p>
+</div>
+</div>
+<button class="w-full py-4 bg-secondary text-on-secondary font-bold font-headline-sm text-headline-sm rounded-xl hover:brightness-110 transition-all active:scale-95">
+            SELECT TRACK
+        </button>
+</div>
+</div>
+<!-- Glacier Run -->
+<div class="group relative flex flex-col glass-card rounded-xl overflow-hidden border border-tertiary/30 hover:border-tertiary transition-all duration-500 hover:scale-[1.02] hover:neon-glow-tertiary cursor-pointer">
+<div class="absolute inset-0 z-0">
+<img alt="Glacier Run Track" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgLYrLNxEoc2tQo8v-S0kze2mhKAskqX2kO8rX9s3iv3elQSabM48cMsdphctxkl8T5LLyqi5xfRubGbyRQwtLI6tVODWKs1dwSQ3AFCZcFRYSLoaPb1zUlF9S4teU70NGv8PcO12MRLseNnWeMiHQB6voffLZkM0O1i0JAOGOePcB5MTkKaULGdJy3uNhuVzRoqcCSCNvbyH-TPgjWjoF7aCC0FeNA5VLCWWU4rsz1phgEohFTf2YcnJOCZ0-3UgnMGg8wMAJDrSS"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 p-lg mt-auto">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="inline-block px-sm py-1 bg-tertiary text-on-tertiary font-label-sm text-label-sm rounded-full mb-xs">TECHNICAL</span>
+<h2 class="font-display-sm text-display-sm text-tertiary uppercase">GLACIER RUN</h2>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div class="glass-card p-sm rounded-lg border-tertiary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Physics Hook</p>
+<p class="font-label-md text-label-md text-tertiary">Zero Friction</p>
+</div>
+<div class="glass-card p-sm rounded-lg border-tertiary/20">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase mb-1">Record Time</p>
+<p class="font-label-md text-label-md text-tertiary">01:12.45</p>
+</div>
+</div>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-bold font-headline-sm text-headline-sm rounded-xl hover:brightness-110 transition-all active:scale-95">
+            SELECT TRACK
+        </button>
+</div>
+</div></div>
+<!-- Secondary HUD Stats -->
+<section class="mt-xl grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="glass-card p-md rounded-xl flex flex-col justify-center items-center text-center border-outline-variant/20">
+<span class="material-symbols-outlined text-primary mb-2 text-3xl" data-icon="public">public</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Tracks</p>
+<p class="font-display-sm text-display-sm text-on-surface">12</p>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col justify-center items-center text-center border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary mb-2 text-3xl" data-icon="trophy">trophy</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Rank Status</p>
+<p class="font-display-sm text-display-sm text-on-surface">Elite</p>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col justify-center items-center text-center border-outline-variant/20">
+<span class="material-symbols-outlined text-tertiary mb-2 text-3xl" data-icon="payments">payments</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Available Bets</p>
+<p class="font-display-sm text-display-sm text-on-surface">2,450K</p>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col justify-center items-center text-center border-outline-variant/20">
+<span class="material-symbols-outlined text-error mb-2 text-3xl" data-icon="timer">timer</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Next Race In</p>
+<p class="font-display-sm text-display-sm text-on-surface">02:45</p>
+</div>
+</section>
+</main>
+<!-- SideNavBar (Hidden on Mobile, Desk Anchor) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-64 bg-surface-container-lowest/80 backdrop-blur-2xl border-r border-outline-variant/20 flex-col py-md z-50">
+<div class="px-md mb-xl">
+<div class="font-display-sm text-display-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl" data-icon="sports_score">sports_score</span>
+                MARBLE
+            </div>
+<div class="flex items-center gap-sm glass-card p-3 rounded-xl border-primary/20">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/40 bg-surface-bright">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a futuristic athlete wearing sleek, metallic racing gear with subtle purple LED accents. The lighting is dramatic and cinematic, with a dark background and a single high-key light source that emphasizes the textures of their tech-integrated suit. Their expression is focused and determined, fitting the Elite Rank racer persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqX069XI6CRo5f6foQECjzB2el-vjEbqqhp1sqRIAbI6uRT2-CCUq4TGEv-R-s6QGWtryawOLF3L3jIOTVak76fTZ5WHuTRWPk6Qung7wszEEt_KvlYs5VIphtjL-O0C_gjt6Ve2QrmVOlgxF1Nl-rxTs1wQ5uP9GBNhMxOBz9p1FUssPYuYpFQqzW4z6vIXWbdTZbMoWN1GbZcP0ptL_Ag-zpEM5SzySOnj63VolbZmv6Go_b4DpqY9Qo2G5i75RrLUVdKUQSqh_I"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-secondary font-bold">Racer Alpha</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Rank: Elite</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 py-3 px-md mx-2 text-on-surface-variant hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="sports_score">sports_score</span>
+<span class="font-label-md text-label-md">Race Center</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-md mx-2 bg-primary-container text-on-primary-container rounded-xl shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined" data-icon="public" style="font-variation-settings: 'FILL' 1;">public</span>
+<span class="font-label-md text-label-md font-bold">World Map</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-md mx-2 text-on-surface-variant hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-md text-label-md">Leaderboards</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-md mx-2 text-on-surface-variant hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="settings_suggest">settings_suggest</span>
+<span class="font-label-md text-label-md">Garage</span>
+</a>
+<div class="mt-lg px-md">
+<button class="w-full py-3 bg-secondary text-on-secondary font-bold font-label-md text-label-md rounded-xl hover:brightness-110 transition-all active:scale-95 shadow-lg shadow-secondary/20">
+                    Quick Race
+                </button>
+</div>
+</nav>
+<footer class="mt-auto flex flex-col gap-2 border-t border-outline-variant/10 pt-md">
+<a class="flex items-center gap-4 py-3 px-md mx-2 text-on-surface-variant hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-md mx-2 text-on-surface-variant hover:text-error transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</footer>
+</aside>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-dim/90 backdrop-blur-md border-t border-secondary/30 shadow-[0_-4px_16px_rgba(255,198,64,0.15)] md:hidden rounded-t-full">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full p-2 scale-110 shadow-[0_0_8px_rgba(255,198,64,0.5)] animate-pulse-subtle duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-sm text-label-sm">Worlds</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-tertiary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">Telemetry</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-tertiary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Bets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-tertiary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</a>
+</nav>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[150px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/5 blur-[150px] rounded-full"></div>
+<div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+</div>
+<script>
+        // Micro-interactions for world selection
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Subtle haptic feedback emulation or additional glow
+            });
+        });
+
+        // Time simulation for HUD
+        const timerElement = document.querySelector('p.font-display-sm:last-of-type');
+        if (timerElement) {
+            let seconds = 165; // 2:45
+            setInterval(() => {
+                if (seconds > 0) seconds--;
+                const m = Math.floor(seconds / 60);
+                const s = seconds % 60;
+                timerElement.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }, 1000);
+        }
+    </script>
+</body></html>

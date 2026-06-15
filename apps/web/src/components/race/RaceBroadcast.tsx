@@ -17,6 +17,7 @@ import { useRacePlayback } from '@/hooks/useRacePlayback';
 import { useShowSync } from '@/hooks/useShowSync';
 import { buildCircuitPath, projectMarbles } from '@/lib/race-canvas';
 import { formatSegmentLabel } from '@/lib/director-shots';
+import { getWorldMeta } from '@/lib/world-environments/world-catalog';
 import { RaceScene3D } from '@/components/race/RaceScene3D';
 import { BroadcastCaption } from '@/components/race/BroadcastCaption';
 import { BroadcastTicker } from '@/components/race/BroadcastTicker';
@@ -160,7 +161,7 @@ export function RaceBroadcast({ raceId, obsMode = false }: RaceBroadcastProps) {
 
       <BroadcastHud
         raceId={raceId}
-        trackName={race?.trackId.replace(/_/g, ' ') ?? 'Kigali Circuit'}
+        trackName={getWorldMeta(race?.trackId ?? 'kigali_circuit').name}
         status={segment || race?.status || 'Loading'}
         poolRwf={race?.totalPoolRwf ?? 0}
         progress={leaderProgress}
@@ -191,6 +192,7 @@ export function RaceBroadcast({ raceId, obsMode = false }: RaceBroadcastProps) {
             marbles={lineup}
             frameIndex={frameIndex}
             raceProgress={leaderProgress}
+            trackId={race?.trackId}
             shotId={shotId}
             focusMarbleIds={focusMarbleIds}
             transition={transition}

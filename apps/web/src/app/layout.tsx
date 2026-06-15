@@ -1,27 +1,33 @@
-import { Orbitron, DM_Sans } from 'next/font/google';
+import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
 import type { Metadata } from 'next';
 import './globals.css';
 
-const display = Orbitron({
+const display = Sora({
   subsets: ['latin'],
   variable: '--font-display',
-  weight: ['500', '700', '800'],
+  weight: ['600', '700', '800'],
 });
 
-const body = DM_Sans({
+const body = Inter({
   subsets: ['latin'],
   variable: '--font-body',
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
+});
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  weight: ['500', '700'],
 });
 
 export const metadata: Metadata = {
   title: 'Marble Circuit',
-  description: 'Physics-based marble racing with parimutuel betting',
+  description: 'Provably fair marble sprint league — Kigali Neon Racing',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

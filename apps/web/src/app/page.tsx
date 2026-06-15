@@ -23,13 +23,14 @@ import { getCurrentRace, getJackpot, getMarbles, getWalletBalance, getBrand } fr
 import { captureCreatorRefFromUrl } from '@/lib/creator-ref';
 import { applyBrandCssVars, captureBrandFromUrl } from '@/lib/brand';
 import { computeServerOffsetMs } from '@/lib/race-sync';
-import { Countdown } from '@/components/Countdown';
 import { BetSlip } from '@/components/BetSlip';
 import { MarbleLineup } from '@/components/MarbleLineup';
 import { JackpotBanner } from '@/components/race/JackpotBanner';
 import { RaceChat } from '@/components/race/RaceChat';
 import { CameraVotePanel } from '@/components/race/CameraVotePanel';
 import { MoMoDeposit } from '@/components/wallet/MoMoDeposit';
+import { WorldCircuitHero } from '@/components/race/WorldCircuitHero';
+import { getWorldMeta } from '@/lib/world-environments/world-catalog';
 import styles from './page.module.css';
 
 const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:3103';
@@ -144,62 +145,69 @@ export default function LobbyPage() {
       ? race.themeNight.replace(/_/g, ' ')
       : null;
 
+  const world = getWorldMeta(race?.trackId ?? 'kigali_circuit');
+
   return (
     <div className={styles.page}>
-      <header className={styles.topBar}>
-        <div className={styles.brandBlock}>
-          <p className={styles.eyebrow}>
+      <header className={styles.header}>
+        <div>
+          <h1 className={`${styles.logo} neon-text-primary`}>
             {brand?.logoEmoji ? `${brand.logoEmoji} ` : ''}
-            {circuitName}
-          </p>
-          <h1 className={styles.logo}>Live Sprint</h1>
+            {circuitName.toUpperCase()}
+          </h1>
           {brand?.tagline && <p className={styles.tagline}>{brand.tagline}</p>}
         </div>
+        <nav className={styles.nav}>
+          <Link href="/" className="active">
+            Races
+          </Link>
+          <Link href="/">Betting</Link>
+        </nav>
         <div className={styles.topStats}>
-          <div>
+          <div className={styles.statBlock}>
             <span className={styles.statLabel}>Balance</span>
             <span className={styles.statValue}>
               {wallet ? `${wallet.balanceRwf.toLocaleString()} RWF` : '—'}
             </span>
           </div>
-          <div>
+          <div className={styles.statBlock}>
             <span className={styles.statLabel}>Feed</span>
             <span className={connected ? styles.live : styles.offline}>
-              {connected ? '● Live' : 'Connecting…'}
+              {connected ? '● Live' : '…'}
             </span>
           </div>
         </div>
       </header>
 
-      <main className={styles.grid}>
-        <section className={styles.hero}>
-          <div className={styles.heroGlow} />
-          <p className={styles.trackTag}>
-            {trackName} · 8 marbles · Sprint
-            {race?.pointsMultiplier && race.pointsMultiplier > 1
-              ? ` · ${race.pointsMultiplier}× league points`
-              : ''}
-          </p>
+      <main className={styles.main}>
+        <section className={styles.viewer}>
+          <WorldCircuitHero
+            world={world}
+            countdownMs={countdownMs}
+            status={race?.status}
+            raceId={race?.id}
+          />
           {themeLabel && (
             <p className={styles.themeNight}>{themeLabel.replace(/\b\w/g, (c) => c.toUpperCase())}</p>
           )}
-          <Countdown countdownMs={countdownMs} />
-          <div className={styles.raceMeta}>
-            <span>{race?.id ?? 'Waiting for race…'}</span>
-            <span className={styles.dot}>·</span>
-            <span>{race?.status ?? '—'}</span>
-          </div>
           {lineup.length > 0 && (
-            <div className={styles.lineupSection}>
-              <p className={styles.lineupTitle}>Starting grid</p>
+            <div className={`${styles.lineupSection} glass-card`}>
+              <p className={styles.lineupTitle}>Starting grid · {trackName}</p>
               <MarbleLineup marbles={lineup} />
             </div>
           )}
-          {race && (
-            <Link href={`/race/${race.id}`} className={styles.watchBtn}>
-              Enter broadcast →
-            </Link>
-          )}
+          <div className={styles.actions}>
+            {race && (
+              <Link href={`/race/${race.id}`} className={styles.watchBtn}>
+                Enter broadcast →
+              </Link>
+            )}
+            {race && (
+              <Link href={`/race/${race.id}/broadcast`} className={styles.watchBtn}>
+                OBS stream view
+              </Link>
+            )}
+          </div>
         </section>
 
         <aside className={styles.side}>
@@ -216,17 +224,14 @@ export default function LobbyPage() {
             />
           )}
           <div className={styles.streamTip}>
-            <p className={styles.tipTitle}>Streaming?</p>
+            <p className={styles.tipTitle}>Creator embed</p>
             <p className={styles.tipBody}>
-              Open the OBS view for a clean 16:9 overlay with live standings — no nav chrome.
+              Stream the broadcast with synced commentary, 3D world environments, and betting rail.
             </p>
             {race && (
               <>
-                <Link href={`/race/${race.id}/broadcast`} className={styles.tipLink}>
-                  Open stream view
-                </Link>
                 <Link href={`/embed?ref=stream_demo`} className={styles.tipLink}>
-                  Creator embed
+                  Open embed view
                 </Link>
               </>
             )}
